@@ -1721,50 +1721,83 @@ const Toast = {
 };
 
 // ════════════════════════════════════════════════════════════════
+// Icon set — inline SVG (stroke, currentColor) replacing emoji glyphs
+// throughout the sidebar/topbar/dashboard for a consistent, crisp look.
+// ════════════════════════════════════════════════════════════════
+const ICO = (path, extra = '') => `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}${extra}</svg>`;
+const ICON = {
+  home:        ICO('<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1H10v-5.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V20h3.5a1 1 0 0 0 1-1v-9"/>'),
+  users:       ICO('<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M15.5 5.2a3.2 3.2 0 0 1 0 6.2"/><path d="M17 14.7c2.4.5 4 2.4 4 5.3"/>'),
+  calendar:    ICO('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/>'),
+  clipboard:   ICO('<rect x="5" y="4.5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="3" rx="1"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/>'),
+  camera:      ICO('<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2l1-2h7l1 2h2A1.5 1.5 0 0 1 20 8.5v9A1.5 1.5 0 0 1 18.5 19h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/>'),
+  pill:        ICO('<rect x="4.5" y="9.5" width="15" height="7" rx="3.5" transform="rotate(-45 12 13)"/><path d="M9.6 10.4 13.6 14.4" stroke-width="1.6"/>'),
+  wallet:      ICO('<rect x="3" y="6.5" width="18" height="12" rx="2.2"/><path d="M3 10h18"/><circle cx="16.6" cy="14.2" r="1.1" fill="currentColor" stroke="none"/>'),
+  chart:       ICO('<path d="M4 20V10M10 20V4M16 20v-7M20.5 20H3.5"/>'),
+  trending:    ICO('<path d="M3.5 16 9 10.5l4 4 7-7"/><path d="M16.5 7.5H20V11"/>'),
+  bell:        ICO('<path d="M6 10.5a6 6 0 0 1 12 0c0 4 1.3 5.3 1.8 6H4.2c.5-.7 1.8-2 1.8-6Z"/><path d="M10 19a2 2 0 0 0 4 0"/>'),
+  stethoscope: ICO('<path d="M6 4v6a4 4 0 0 0 8 0V4"/><path d="M6 4H4.5M14 4h1.5"/><path d="M18 11v2.5a6 6 0 0 1-12 0V11"/><circle cx="19" cy="10" r="1.6"/>'),
+  tooth:       ICO('<path d="M8 4c-2.6 0-4.2 1.9-4.2 4.5 0 2.7 1 4.6 1.5 7.4.3 1.7.7 3.1 1.9 3.1 1.4 0 1.4-2.6 2-4.3.3-.9.5-1.5.8-1.5s.5.6.8 1.5c.6 1.7.6 4.3 2 4.3 1.2 0 1.6-1.4 1.9-3.1.5-2.8 1.5-4.7 1.5-7.4C16.2 5.9 14.6 4 12 4c-1 0-1.6.4-2 .8-.4-.4-1-.8-2-.8Z"/>'),
+  box:         ICO('<path d="M3.5 8 12 3.5 20.5 8 12 12.5 3.5 8Z"/><path d="M3.5 8v9L12 21.5 20.5 17V8"/><path d="M12 12.5V21.5"/>'),
+  building:    ICO('<rect x="4" y="3.5" width="10" height="17" rx="1"/><path d="M14 9h6v11.5H14M7 7h.01M11 7h.01M7 10.5h.01M11 10.5h.01M7 14h.01M11 14h.01" stroke-width="2.2"/>'),
+  save:        ICO('<path d="M5 4h11l3 3v13H5Z"/><path d="M8 4v5h8V4M8 14h8v6H8Z"/>'),
+  gear:        ICO('<circle cx="12" cy="12" r="3"/><path d="M19.4 13.5a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.9 2.9l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.9-2.9l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H4a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.9-2.9l.1.1a1.7 1.7 0 0 0 1.9.3H10a1.7 1.7 0 0 0 1-1.6V4a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.9 2.9l-.1.1a1.7 1.7 0 0 0-.3 1.9V10a1.7 1.7 0 0 0 1.6 1H20a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/>'),
+  info:        ICO('<circle cx="12" cy="12" r="9"/><path d="M12 11v6" stroke-width="2.2"/><circle cx="12" cy="7.7" r="1.1" fill="currentColor" stroke="none"/>'),
+  user:        ICO('<circle cx="12" cy="8.5" r="3.5"/><path d="M4.5 20c0-3.6 3-6.5 7.5-6.5s7.5 2.9 7.5 6.5"/>'),
+  logout:      ICO('<path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9"/>'),
+  eye:         ICO('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>'),
+  menu:        ICO('<path d="M4 6.5h16M4 12h16M4 17.5h16"/>'),
+  back:        ICO('<path d="M15 5 8 12l7 7"/>'),
+  undo:        ICO('<path d="M8 7 4 11l4 4"/><path d="M4 11h11a5 5 0 0 1 0 10h-2"/>'),
+  finish:      ICO('<path d="M5 12.5 9.5 17 19 6.5"/>'),
+  revert:      ICO('<path d="M8 7 4 11l4 4"/><path d="M4 11h11a5 5 0 0 1 0 10h-2"/>'),
+};
+
+// ════════════════════════════════════════════════════════════════
 // 6) NAVIGATION MAP — role-based
 // ════════════════════════════════════════════════════════════════
 const NAV_MAP = {
   // owner / doctor / reception side
   staff: {
     main: [
-      { id: 'dashboard', icon: '🏠', ar: 'لوحة التحكم', en: 'Dashboard' },
+      { id: 'dashboard', icon: ICON.home, ar: 'لوحة التحكم', en: 'Dashboard' },
     ],
     clinical: [
-      { id: 'patients',      icon: '👥', ar: 'المرضى',         en: 'Patients' },
-      { id: 'appointments',  icon: '📅', ar: 'المواعيد',       en: 'Appointments' },
-      { id: 'plans',         icon: '📋', ar: 'خطط العلاج',     en: 'Treatment Plans' },
-      { id: 'cases',         icon: '📸', ar: 'توثيق الحالات',  en: 'Case Documentation' },
-      { id: 'prescriptions', icon: '💊', ar: 'الوصفات',        en: 'Prescriptions' },
-      { id: 'tasks',         icon: '📋', ar: 'المهام',          en: 'Tasks' },
+      { id: 'patients',      icon: ICON.users,     ar: 'المرضى',         en: 'Patients' },
+      { id: 'appointments',  icon: ICON.calendar,   ar: 'المواعيد',       en: 'Appointments' },
+      { id: 'plans',         icon: ICON.clipboard,  ar: 'خطط العلاج',     en: 'Treatment Plans' },
+      { id: 'cases',         icon: ICON.camera,     ar: 'توثيق الحالات',  en: 'Case Documentation' },
+      { id: 'prescriptions', icon: ICON.pill,       ar: 'الوصفات',        en: 'Prescriptions' },
+      { id: 'tasks',         icon: ICON.clipboard,  ar: 'المهام',          en: 'Tasks' },
     ],
     financial: [
-      { id: 'finance', icon: '💰', ar: 'المالية',  en: 'Finance', ownerOnly: true },
-      { id: 'reports', icon: '📊', ar: 'التقارير', en: 'Reports', ownerOnly: true },
-      { id: 'insights', icon: '📈', ar: 'مؤشرات الأداء', en: 'Insights', ownerOnly: true },
-      { id: 'recall',  icon: '🔔', ar: 'المتابعة والتذكير', en: 'Recall &amp; Reminders', ownerOnly: true },
+      { id: 'finance', icon: ICON.wallet,   ar: 'المالية',  en: 'Finance', ownerOnly: true },
+      { id: 'reports', icon: ICON.chart,    ar: 'التقارير', en: 'Reports', ownerOnly: true },
+      { id: 'insights', icon: ICON.trending, ar: 'مؤشرات الأداء', en: 'Insights', ownerOnly: true },
+      { id: 'recall',  icon: ICON.bell,     ar: 'المتابعة والتذكير', en: 'Recall &amp; Reminders', ownerOnly: true },
     ],
     mgmt: [
-      { id: 'staff',     icon: '👨‍⚕️', ar: 'الكادر',           en: 'Staff',     ownerOnly: true },
-      { id: 'services',  icon: '🦷',  ar: 'قائمة الخدمات',     en: 'Services',  ownerOnly: true },
-      { id: 'inventory', icon: '📦',  ar: 'المخزون',           en: 'Inventory' },
-      { id: 'vendors',   icon: '🏢',  ar: 'جهات نتعامل معها',  en: 'Contacts' },
+      { id: 'staff',     icon: ICON.stethoscope, ar: 'الكادر',           en: 'Staff',     ownerOnly: true },
+      { id: 'services',  icon: ICON.tooth,       ar: 'قائمة الخدمات',     en: 'Services',  ownerOnly: true },
+      { id: 'inventory', icon: ICON.box,         ar: 'المخزون',           en: 'Inventory' },
+      { id: 'vendors',   icon: ICON.building,    ar: 'جهات نتعامل معها',  en: 'Contacts' },
     ],
     other: [
-      { id: 'backup',   icon: '💾', ar: 'النسخ الاحتياطي',    en: 'Backup',   ownerOnly: true },
-      { id: 'settings', icon: '⚙️', ar: 'الإعدادات',          en: 'Settings' },
-      { id: 'about',    icon: 'ℹ️', ar: 'عن التطبيق',         en: 'About' },
+      { id: 'backup',   icon: ICON.save,  ar: 'النسخ الاحتياطي',    en: 'Backup',   ownerOnly: true },
+      { id: 'settings', icon: ICON.gear,  ar: 'الإعدادات',          en: 'Settings' },
+      { id: 'about',    icon: ICON.info,  ar: 'عن التطبيق',         en: 'About' },
     ]
   },
   // patient side
   patient: {
     main: [
-      { id: 'myfile',   icon: '👤', ar: 'ملفي الطبي',     en: 'My File' },
-      { id: 'myappts',  icon: '📅', ar: 'مواعيدي',        en: 'My Appointments' },
-      { id: 'myrx',     icon: '💊', ar: 'وصفاتي',         en: 'My Prescriptions' },
+      { id: 'myfile',   icon: ICON.user,     ar: 'ملفي الطبي',     en: 'My File' },
+      { id: 'myappts',  icon: ICON.calendar, ar: 'مواعيدي',        en: 'My Appointments' },
+      { id: 'myrx',     icon: ICON.pill,     ar: 'وصفاتي',         en: 'My Prescriptions' },
     ],
     other: [
-      { id: 'settings', icon: '⚙️', ar: 'الإعدادات', en: 'Settings' },
-      { id: 'about',    icon: 'ℹ️', ar: 'عن التطبيق', en: 'About' },
+      { id: 'settings', icon: ICON.gear, ar: 'الإعدادات', en: 'Settings' },
+      { id: 'about',    icon: ICON.info, ar: 'عن التطبيق', en: 'About' },
     ]
   }
 };
@@ -1944,84 +1977,28 @@ const App = {
     if (picker) picker.classList.add('hidden');
     if (form) form.classList.add('hidden');
     State.selectedRole = null;
-    // First run, no backend linked yet: surface the server-URL field so setup is possible.
-    const serverSettings = document.getElementById('server-settings');
-    if (serverSettings) serverSettings.classList.toggle('hidden', Cloud.configured());
     setTimeout(() => {
       const e = document.getElementById('login-email');
       e && e.focus();
     }, 80);
   },
 
-  toggleServerSettings() {
-    document.getElementById('server-settings').classList.toggle('hidden');
-  },
-  saveServerUrl() {
-    const url = (document.getElementById('login-server-url').value || '').trim();
-    DB.meta = DB.meta || {};
-    DB.meta.cloud = { ...(DB.meta.cloud || {}), apiUrl: url };
-    dbSave();
-    Toast.show(T('saved'), 'success');
-  },
-
-  // First step: clinic-level account login (email/password), backed by the Cloud server.
-  // Replaces the old offline PIN gate — the app now requires a configured backend to sign in.
-  async tryEmailLogin() {
+  // TEMPORARY: fixed local username/password gate (no backend/DB involved at all).
+  // Change TEST_LOGIN_EMAIL/TEST_LOGIN_PASSWORD below when real accounts come back.
+  TEST_LOGIN_EMAIL: 'admin',
+  TEST_LOGIN_PASSWORD: 'admin123',
+  tryEmailLogin() {
     const L = (ar, en) => State.lang === 'en' ? en : ar;
     const errEl = document.getElementById('login-error');
     errEl.textContent = '';
     const email = (document.getElementById('login-email').value || '').trim();
     const password = document.getElementById('login-password').value;
-    if (!Cloud.configured()) { errEl.textContent = L('اضبط رابط الخادم أولاً من "إعدادات الخادم"', 'Set the server URL in "Server settings" first'); return; }
     if (!email || !password) { errEl.textContent = T('errFill'); return; }
-    try {
-      await Cloud.login(email, password);
-      this._enterRolePicker();
-    } catch (e) {
-      errEl.textContent = (e.error && e.error.message) || e.message || L('فشل تسجيل الدخول', 'Login failed');
+    if (email !== this.TEST_LOGIN_EMAIL || password !== this.TEST_LOGIN_PASSWORD) {
+      errEl.textContent = L('اسم المستخدم أو كلمة المرور غير صحيحة', 'Invalid username or password');
+      return;
     }
-  },
-
-  async googleSignIn() {
-    const L = (ar, en) => State.lang === 'en' ? en : ar;
-    const errEl = document.getElementById('login-error');
-    errEl.textContent = '';
-    if (!Cloud.configured()) { errEl.textContent = L('اضبط رابط الخادم أولاً من "إعدادات الخادم"', 'Set the server URL in "Server settings" first'); return; }
-    if (!GOOGLE_CLIENT_ID) { errEl.textContent = L('تسجيل الدخول بـ Google غير مفعّل على هذا التطبيق بعد', 'Google sign-in isn\'t configured for this app yet'); return; }
-    try {
-      const idToken = await this._googleIdToken();
-      await Cloud.loginWithGoogle(idToken);
-      this._enterRolePicker();
-    } catch (e) {
-      errEl.textContent = (e.error && e.error.message) || e.message || L('فشل تسجيل الدخول بـ Google', 'Google sign-in failed');
-    }
-  },
-
-  // Loads the Google Identity Services script on first use only — never on page load,
-  // so the app stays fully offline for anyone who doesn't click this button.
-  _loadGoogleScript() {
-    if (window.google && window.google.accounts) return Promise.resolve();
-    if (!this._googleScriptPromise) {
-      this._googleScriptPromise = new Promise((resolve, reject) => {
-        const s = document.createElement('script');
-        s.src = 'https://accounts.google.com/gsi/client';
-        s.onload = resolve;
-        s.onerror = () => reject(new Error('Failed to load Google sign-in'));
-        document.head.appendChild(s);
-      });
-    }
-    return this._googleScriptPromise;
-  },
-  _googleIdToken() {
-    return this._loadGoogleScript().then(() => new Promise((resolve, reject) => {
-      window.google.accounts.id.initialize({
-        client_id: GOOGLE_CLIENT_ID,
-        callback: (resp) => resp && resp.credential ? resolve(resp.credential) : reject(new Error('No credential returned')),
-      });
-      window.google.accounts.id.prompt((notification) => {
-        if (notification.isNotDisplayed && notification.isNotDisplayed()) reject(new Error('Google prompt was blocked'));
-      });
-    }));
+    this._enterRolePicker();
   },
 
   _enterRolePicker() {
@@ -2222,7 +2199,7 @@ const App = {
     // Logout button at bottom
     html += `<div class="nav-group" style="margin-top:18px;border-top:1px solid rgba(255,255,255,.1);padding-top:14px;">
       <button class="nav-item" onclick="App.logout()">
-        <span class="nav-item-icon">🚪</span>
+        <span class="nav-item-icon">${ICON.logout}</span>
         <span class="nav-item-text">
           <span class="nav-item-ar">${T('setLogout')}</span>
           <span class="nav-item-en">Logout</span>
@@ -2406,13 +2383,13 @@ const App = {
         </div>
       </div>`;
     const statsHtml =
-      card('teal', '📅', T('todayAppts'), fmtNumber(todayAppts)) +
-      card('violet', '👥', T('totalPatients'), fmtNumber(totalPts)) +
-      card('amber', '📋', T('activePlans'), fmtNumber(pendingPlans)) +
+      card('teal', ICON.calendar, T('todayAppts'), fmtNumber(todayAppts)) +
+      card('violet', ICON.users, T('totalPatients'), fmtNumber(totalPts)) +
+      card('amber', ICON.clipboard, T('activePlans'), fmtNumber(pendingPlans)) +
       (isOwner ?
-        card('green', '💰', T('monthRevenue'), fmtMoney(revenue)) +
-        card('rose', '💸', T('monthExpenses'), fmtMoney(expenses)) +
-        card('brass', '📈', T('netProfit'), fmtMoney(revenue - expenses))
+        card('green', ICON.wallet, T('monthRevenue'), fmtMoney(revenue)) +
+        card('rose', ICON.trending, T('monthExpenses'), fmtMoney(expenses)) +
+        card('brass', ICON.chart, T('netProfit'), fmtMoney(revenue - expenses))
         : '');
     document.getElementById('dash-stats').innerHTML = statsHtml;
     this._renderDashAds();
@@ -2429,8 +2406,8 @@ const App = {
         const pt = DB.patients.find(p => p.id === a.ptId);
         const isDone = a.status === 'completed';
         const actions = isDone
-          ? `<button class="appt-act-btn revert" onclick="event.stopPropagation();App.revertAppt('${a.id}')" title="${State.lang === 'en' ? 'Revert' : 'تراجع'}">↶</button>`
-          : `<button class="appt-act-btn finish" onclick="event.stopPropagation();App.openFinishAppt('${a.id}')" title="${State.lang === 'en' ? 'Finish session' : 'إنهاء الجلسة'}">✓ ${State.lang === 'en' ? 'Finish' : 'إنهاء'}</button>`;
+          ? `<button class="appt-act-btn revert" onclick="event.stopPropagation();App.revertAppt('${a.id}')" title="${State.lang === 'en' ? 'Revert' : 'تراجع'}">${ICON.revert}</button>`
+          : `<button class="appt-act-btn finish" onclick="event.stopPropagation();App.openFinishAppt('${a.id}')" title="${State.lang === 'en' ? 'Finish session' : 'إنهاء الجلسة'}">${ICON.finish} ${State.lang === 'en' ? 'Finish' : 'إنهاء'}</button>`;
         return `<div class="appt-card" onclick="App.openProfile('${a.ptId}')">
           <div class="appt-time">${esc(a.time || '--')}</div>
           <div class="appt-info">
@@ -7149,11 +7126,6 @@ window.PortalMgr = PortalMgr;
 // ═══════════════════════════════════════════════════════════════
 //   Cloud — مزامنة سحابية zero-knowledge + تفعيل ترخيص (يطابق CLIENT_INTEGRATION.md)
 // ═══════════════════════════════════════════════════════════════
-// Set this to a real Google OAuth Web Client ID (Google Cloud Console) to enable
-// the "Sign in with Google" button on the login screen. Empty = button shows a
-// clear "not configured" error instead of silently failing.
-const GOOGLE_CLIENT_ID = '';
-
 const Cloud = {
   cfg() { return (DB.meta && DB.meta.cloud) || {}; },
   base() { return ((this.cfg().apiUrl || '').trim()).replace(/\/+$/, ''); },
@@ -7177,10 +7149,6 @@ const Cloud = {
   },
   async login(email, password) {
     const r = await fetch(this.v1() + '/auth/login', { method: 'POST', headers: this.headers(false), body: JSON.stringify({ email, password, deviceName: navigator.userAgent }) });
-    const d = await r.json(); if (!r.ok) throw d; this.saveTokens(d.tokens); return d;
-  },
-  async loginWithGoogle(idToken) {
-    const r = await fetch(this.v1() + '/auth/google', { method: 'POST', headers: this.headers(false), body: JSON.stringify({ idToken, deviceName: navigator.userAgent }) });
     const d = await r.json(); if (!r.ok) throw d; this.saveTokens(d.tokens); return d;
   },
   async refresh() {
