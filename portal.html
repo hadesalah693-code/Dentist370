@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d5c7a" />
+  <meta name="description" content="بوابة المرضى - عيادة المختصر دنتال للأسنان" />
+
+  <title>المختصر دنتال — بوابة المرضى</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <!-- Fonts load from the system — no external request (offline + privacy) -->
+  <link rel="stylesheet" href="./portal.css" />
+</head>
+<body>
+
+  <!-- ═══ شريط علوي ═══ -->
+  <header class="ptr-topbar">
+    <div class="ptr-topbar-inner">
+      <a href="#home" class="ptr-brand">
+        <div class="ptr-brand-logo">M</div>
+        <div class="ptr-brand-text">
+          <div class="ptr-brand-ar">المختصر دنتال</div>
+          <div class="ptr-brand-en">Mukhtasar Dental</div>
+        </div>
+      </a>
+      <a href="#book" class="ptr-cta-mini">
+        <span>📅</span>
+        <span>احجز موعد</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="ptr-main">
+
+    <!-- ═══ Hero ═══ -->
+    <section class="ptr-hero" id="home">
+      <div class="ptr-hero-bg"></div>
+      <div class="ptr-hero-content">
+        <div class="ptr-hero-badge">
+          <span>✨</span>
+          <span>عيادة الفلوجة — شارع الثرثار</span>
+        </div>
+        <h1 class="ptr-hero-title">ابتسامتك تستحق<br><em>أفضل عناية</em></h1>
+        <p class="ptr-hero-desc">رعاية متكاملة لصحة فمك وأسنانك بأحدث التقنيات وأمهر الأطباء</p>
+        <div class="ptr-hero-actions">
+          <a href="#book" class="ptr-btn ptr-btn-primary">
+            <span>📅</span>
+            <span>احجز موعدك الآن</span>
+          </a>
+          <a href="#consult" class="ptr-btn ptr-btn-ghost">
+            <span>💬</span>
+            <span>استشارة سريعة</span>
+          </a>
+        </div>
+      </div>
+      <div class="ptr-hero-illust">
+        <!-- SVG سن مع نبضة -->
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="toothGrad" cx="50%" cy="40%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="70%" stop-color="#cffafe"/>
+              <stop offset="100%" stop-color="#67e8f9"/>
+            </radialGradient>
+          </defs>
+          <path d="M70 50 Q70 30 100 30 Q130 30 130 50 Q140 70 135 100 Q132 130 120 160 Q110 175 100 170 Q90 175 80 160 Q68 130 65 100 Q60 70 70 50 Z"
+                fill="url(#toothGrad)" stroke="#0d5c7a" stroke-width="2"/>
+          <path d="M85 70 Q88 80 90 95" stroke="#fff" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ═══ بانر صيدلية الوارف ═══ -->
+    <section class="ptr-section" id="pharmacy-banner">
+      <div id="ptr-pharmacy-slot"></div>
+    </section>
+
+    <!-- ═══ خدمات العيادة ═══ -->
+    <section class="ptr-section" id="services">
+      <div class="ptr-section-head">
+        <span class="ptr-section-eyebrow">خدماتنا</span>
+        <h2 class="ptr-section-title">🦷 خدمات العيادة</h2>
+        <p class="ptr-section-sub">رعاية متكاملة لكل احتياجاتك</p>
+      </div>
+      <div id="ptr-services-grid" class="ptr-services-grid">
+        <!-- يُعبأ من JS -->
+      </div>
+    </section>
+
+    <!-- ═══ العروض ═══ -->
+    <section class="ptr-section ptr-section-offers" id="offers">
+      <div class="ptr-section-head">
+        <span class="ptr-section-eyebrow">خاص لك</span>
+        <h2 class="ptr-section-title">🎁 العروض الحالية</h2>
+        <p class="ptr-section-sub">وفّر أكثر مع باقاتنا المختارة</p>
+      </div>
+      <div id="ptr-offers-grid" class="ptr-offers-grid">
+        <!-- يُعبأ من JS -->
+      </div>
+    </section>
+
+    <!-- ═══ مقالات تعليمية ═══ -->
+    <section class="ptr-section" id="articles">
+      <div class="ptr-section-head">
+        <span class="ptr-section-eyebrow">تعلّم معنا</span>
+        <h2 class="ptr-section-title">📚 مقالات تعليمية</h2>
+        <p class="ptr-section-sub">نصائح للحفاظ على صحة أسنانك</p>
+      </div>
+      <div id="ptr-articles-grid" class="ptr-articles-grid">
+        <!-- يُعبأ من JS -->
+      </div>
+    </section>
+
+    <!-- ═══ فيديوهات ═══ -->
+    <section class="ptr-section" id="videos">
+      <div class="ptr-section-head">
+        <span class="ptr-section-eyebrow">شاهد</span>
+        <h2 class="ptr-section-title">🎥 فيديوهات تعليمية</h2>
+        <p class="ptr-section-sub">من خبراء عيادتنا</p>
+      </div>
+      <div id="ptr-videos-grid" class="ptr-videos-grid">
+        <!-- يُعبأ من JS -->
+      </div>
+    </section>
+
+    <!-- ═══ نموذج الحجز ═══ -->
+    <section class="ptr-section ptr-section-form" id="book">
+      <div class="ptr-form-card">
+        <div class="ptr-form-icon">📅</div>
+        <h2 class="ptr-form-title">احجز موعدك</h2>
+        <p class="ptr-form-desc">سنتواصل معك خلال ساعات لتأكيد الموعد</p>
+
+        <div class="ptr-form-grid">
+          <div class="ptr-field">
+            <label>الاسم الكامل *</label>
+            <input type="text" id="bk-name" placeholder="مثال: أحمد محمد" />
+          </div>
+          <div class="ptr-field">
+            <label>رقم الهاتف *</label>
+            <input type="tel" id="bk-phone" placeholder="07XXXXXXXX" inputmode="numeric" dir="ltr" />
+          </div>
+          <div class="ptr-field">
+            <label>نوع الخدمة *</label>
+            <select id="bk-service">
+              <option value="">— اختر الخدمة —</option>
+            </select>
+          </div>
+          <div class="ptr-field">
+            <label>التاريخ المفضّل</label>
+            <input type="date" id="bk-date" />
+          </div>
+          <div class="ptr-field">
+            <label>الوقت المفضّل</label>
+            <select id="bk-time">
+              <option value="صباحاً (9 - 12)">صباحاً (9 - 12)</option>
+              <option value="ظهراً (12 - 3)">ظهراً (12 - 3)</option>
+              <option value="عصراً (3 - 6)">عصراً (3 - 6)</option>
+              <option value="مساءً (6 - 9)">مساءً (6 - 9)</option>
+            </select>
+          </div>
+          <div class="ptr-field ptr-field-full">
+            <label>ملاحظات إضافية</label>
+            <textarea id="bk-notes" rows="2" placeholder="مثلاً: ألم شديد، أو طلب طبيب معين..."></textarea>
+          </div>
+        </div>
+
+        <button id="bk-submit" class="ptr-btn ptr-btn-primary ptr-btn-block">
+          <span>📲</span>
+          <span>إرسال طلب الحجز عبر واتساب</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══ استشارة سريعة ═══ -->
+    <section class="ptr-section ptr-section-form" id="consult">
+      <div class="ptr-form-card ptr-form-card-alt">
+        <div class="ptr-form-icon">💬</div>
+        <h2 class="ptr-form-title">استشارة سريعة</h2>
+        <p class="ptr-form-desc">اسأل أطباءنا واحصل على إجابة في أسرع وقت</p>
+
+        <div class="ptr-form-grid">
+          <div class="ptr-field">
+            <label>الاسم *</label>
+            <input type="text" id="cn-name" placeholder="اسمك الكريم" />
+          </div>
+          <div class="ptr-field">
+            <label>رقم الهاتف *</label>
+            <input type="tel" id="cn-phone" placeholder="07XXXXXXXX" inputmode="numeric" dir="ltr" />
+          </div>
+          <div class="ptr-field ptr-field-full">
+            <label>سؤالك / استشارتك *</label>
+            <textarea id="cn-question" rows="4" placeholder="اشرح حالتك أو سؤالك بالتفصيل..."></textarea>
+          </div>
+        </div>
+
+        <button id="cn-submit" class="ptr-btn ptr-btn-primary ptr-btn-block">
+          <span>📲</span>
+          <span>إرسال الاستشارة عبر واتساب</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══ تطبيقات صديقة ═══ -->
+    <section class="ptr-section" id="friends">
+      <div class="ptr-section-head">
+        <span class="ptr-section-eyebrow">شركاء النجاح</span>
+        <h2 class="ptr-section-title">🤝 تطبيقات صديقة</h2>
+        <p class="ptr-section-sub">من إبداعات مؤسسة الإبداع الرقمي</p>
+      </div>
+      <div id="ptr-friends-grid" class="ptr-friends-grid">
+        <!-- يُعبأ من JS -->
+      </div>
+    </section>
+
+    <!-- ═══ التواصل ═══ -->
+    <section class="ptr-section" id="contact">
+      <div class="ptr-contact-card">
+        <h3>تواصل معنا مباشرة</h3>
+        <div class="ptr-contact-row">
+          <a id="ptr-wa-link" href="#" class="ptr-contact-link ptr-wa">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.7-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.3-.7.3-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/>
+              <path d="M12 2C6.5 2 2 6.5 2 12c0 1.7.4 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3.1 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2zm0 18c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3.1.8.8-3-.2-.3C4.4 14.9 4 13.5 4 12c0-4.4 3.6-8 8-8s8 3.6 8 8-3.6 8-8 8z"/>
+            </svg>
+            <span>واتساب</span>
+          </a>
+          <a id="ptr-loc-link" href="#" class="ptr-contact-link ptr-loc">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7z"/>
+              <circle cx="12" cy="9" r="2.5"/>
+            </svg>
+            <span>الموقع</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- التذييل -->
+    <footer class="ptr-footer">
+      <div class="ptr-footer-content">
+        <div class="ptr-footer-brand">
+          <div class="ptr-brand-logo">M</div>
+          <div>
+            <div class="ptr-footer-name">المختصر دنتال</div>
+            <div class="ptr-footer-loc">الفلوجة — شارع الثرثار</div>
+          </div>
+        </div>
+        <p class="ptr-footer-credit">
+          تم تطوير هذا التطبيق من خلال
+          <strong>مؤسسة الإبداع الرقمي للحلول البرمجية</strong>
+          الوكيل الحصري لشركة سمارت إندكس للبرمجيات
+          <em>أريزونا — الولايات المتحدة الأمريكية</em>
+        </p>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="./portal.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "id": "/mukhtasar-dental/",
+  "name": "المختصر دنتال — Mukhtasar Dental",
+  "short_name": "المختصر",
+  "description": "نظام إدارة عيادة الأسنان — يعمل بلا إنترنت، بياناتك على جهازك",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d5c7a",
+  "theme_color": "#0d5c7a",
+  "categories": ["medical", "health", "productivity"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "المرضى", "short_name": "المرضى", "url": "./?p=patients" },
+    { "name": "المواعيد", "short_name": "المواعيد", "url": "./?p=appointments" }
+  ],
+  "version": "2.10.0"
+}

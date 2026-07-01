@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dentist370 + dentistsbook — البنية المعمارية | Architecture Blueprint</title>
+<style>
+  :root{
+    --ink:#15323c; --teal:#0d5c7a; --teal-d:#0a4a63; --teal-soft:#e8f2f6;
+    --gold:#c9962e; --gold-soft:#fdf6e7; --line:#d7e2e7; --paper:#f6fafb;
+    --green:#1a7a4a; --red:#b5453a; --purple:#7b2d8e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:"Segoe UI",Tahoma,system-ui,sans-serif;
+    background:var(--paper); color:var(--ink); line-height:1.8;
+    font-size:16px; padding:0 0 80px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px;}
+
+  /* cover */
+  .cover{
+    background:linear-gradient(135deg,var(--teal),var(--teal-d));
+    color:#fff;padding:54px 32px 46px;text-align:center;margin-bottom:32px;
+  }
+  .cover .kick{font-size:14px;letter-spacing:2px;opacity:.8;text-transform:uppercase;}
+  .cover h1{font-size:32px;margin:14px 0 6px;font-weight:800;line-height:1.3;}
+  .cover h1 .en{display:block;font-size:21px;opacity:.9;font-weight:600;direction:ltr;margin-top:6px;}
+  .cover .sub{font-size:16px;opacity:.9;margin-top:18px;max-width:620px;margin-inline:auto;}
+  .cover .meta{margin-top:26px;font-size:13px;opacity:.75;border-top:1px solid rgba(255,255,255,.2);padding-top:18px;display:inline-block;}
+
+  h2{
+    font-size:23px;color:var(--teal);font-weight:800;margin:40px 0 6px;
+    padding-bottom:10px;border-bottom:2px solid var(--teal-soft);
+  }
+  h2 .en{display:block;font-size:15px;color:#5f8593;font-weight:600;direction:ltr;margin-top:2px;}
+  h3{font-size:19px;color:var(--ink);font-weight:700;margin:26px 0 8px;}
+  h3 .en{font-size:14px;color:#6b8893;font-weight:600;direction:ltr;}
+  p{margin:10px 0;}
+  .en-line{color:#5f8593;font-size:14.5px;direction:ltr;text-align:left;display:block;}
+
+  .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0;}
+  .box.gold{background:var(--gold-soft);border-color:#eccd86;}
+  .box.warn{background:#fdeeec;border-color:#e8b3ab;}
+  .box.ok{background:#eef7f1;border-color:#aedabf;}
+
+  .tag{display:inline-block;color:#fff;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:20px;margin:0 0 8px;}
+  .t-edu{background:var(--purple);} .t-job{background:var(--teal);} .t-pay{background:var(--gold);} .t-app{background:var(--green);}
+
+  ul{margin:8px 22px;} li{margin:6px 0;}
+  .mono{font-family:"Courier New",monospace;background:#0f2c36;color:#cfe8f0;
+    padding:16px 18px;border-radius:10px;direction:ltr;text-align:left;
+    font-size:13.5px;line-height:1.6;overflow-x:auto;white-space:pre;margin:14px 0;}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;background:#fff;border-radius:10px;overflow:hidden;}
+  th{background:var(--teal);color:#fff;padding:11px 12px;text-align:right;font-weight:700;}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:last-child td{border-bottom:none;}
+  tr:nth-child(even) td{background:#fafdfe;}
+  .pill{font-size:12px;font-weight:700;padding:2px 9px;border-radius:12px;white-space:nowrap;}
+  .p1{background:#fde9e7;color:var(--red);} .p2{background:var(--gold-soft);color:var(--gold);}
+  .p3{background:#eef7f1;color:var(--green);} .p4{background:var(--teal-soft);color:var(--teal);}
+
+  .q{background:#fff;border-inline-start:4px solid var(--gold);padding:14px 18px;margin:14px 0;border-radius:0 10px 10px 0;}
+  .q b{color:var(--teal);}
+
+  .toc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:10px;}
+  .toc ol{margin-inline-start:20px;} .toc li{margin:7px 0;font-weight:600;}
+  .toc .en{color:#6b8893;font-size:13px;font-weight:400;}
+
+  footer{text-align:center;margin-top:46px;color:#8aa0a8;font-size:13px;line-height:2;}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kick">Architecture Blueprint · للمناقشة مع الخبراء</div>
+  <h1>المختصر دنتال + المنصة
+    <span class="en">dentist370 &nbsp;+&nbsp; dentistsbook</span>
+  </h1>
+  <div class="sub">وثيقة معمارية شاملة لتطبيق إدارة العيادة ومنصة طب الأسنان العالمية المرتبطة به (تعليم · توظيف · محتوى مدفوع).
+    <span class="en-line" style="margin-top:8px;color:rgba(255,255,255,.85)">A complete architecture for the clinic-management app and its linked global dental platform — education, recruitment, and paid content.</span>
+  </div>
+  <div class="meta">دار الإبداع للحلول البرمجية · Dar Al-Ibdaa for Software Solutions · v1.0 — Draft for Review</div>
+</div>
+
+<div class="wrap">
+
+  <div class="toc">
+    <h3 style="margin-top:0">المحتويات <span class="en">Contents</span></h3>
+    <ol>
+      <li>الرؤية والملخص التنفيذي <span class="en">Vision &amp; Executive Summary</span></li>
+      <li>المنتجان والعلاقة بينهما <span class="en">The Two Products &amp; Their Link</span></li>
+      <li>الأطراف (المستخدمون) <span class="en">Actors / User Types</span></li>
+      <li>الوظائف الثلاث للمنصة <span class="en">The Platform's Three Functions</span></li>
+      <li>المعمارية التقنية <span class="en">Technical Architecture</span></li>
+      <li>نظام الربط (التوكن) <span class="en">The Linking System (Token)</span></li>
+      <li>مخطط قاعدة البيانات المقترح <span class="en">Proposed Database Schema</span></li>
+      <li>المدفوعات والنموذج المالي <span class="en">Payments &amp; Revenue Model</span></li>
+      <li>المخاطر والنقاط القانونية <span class="en">Risks &amp; Legal Considerations</span></li>
+      <li>خارطة الطريق (مراحل البناء) <span class="en">Build Roadmap</span></li>
+      <li>أسئلة مفتوحة للخبراء <span class="en">Open Questions for Experts</span></li>
+      <li>حالة التطبيق الحالية (المرفقة) <span class="en">Current App State (Attached)</span></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <h2>1. الرؤية والملخص التنفيذي <span class="en">Vision &amp; Executive Summary</span></h2>
+  <div class="box">
+    <p><b>المختصر دنتال (dentist370)</b> نظام متكامل لإدارة عيادات الأسنان (مرضى، مواعيد، خطط علاجية، مالية، مخزون، توثيق حالات). ناضج، يعمل، إصدار v2.10.3.</p>
+    <p class="en-line"><b>dentist370</b> is a mature, working dental-clinic management system (patients, appointments, treatment plans, finance, inventory, case documentation). Current release v2.10.3.</p>
+    <p style="margin-top:14px"><b>dentistsbook</b> منصة عالمية منفصلة تقنياً، مرتبطة بالتطبيق. الاشتراك في التطبيق هو بوابة الدخول لإنشاء ملف على المنصة. تخدم ثلاث وظائف: تعليم بالفيديو، توظيف الأطباء، ومحتوى مدفوع.</p>
+    <p class="en-line"><b>dentistsbook</b> is a technically separate global platform linked to the app. An active app subscription is the gateway to creating a platform profile. It serves three functions: video education, dentist recruitment, and paid content.</p>
+  </div>
+  <div class="box gold">
+    <p><b>الفكرة المحورية:</b> التطبيق يصبح "قمعاً" يغذّي المنصة، والمنصة تصبح قيمة مضافة تشجّع على الاشتراك بالتطبيق — حلقة نمو مغلقة.</p>
+    <p class="en-line"><b>Core idea:</b> the app becomes a funnel feeding the platform; the platform becomes added value that drives app subscriptions — a closed growth loop.</p>
+  </div>
+
+  <!-- 2 -->
+  <h2>2. المنتجان والعلاقة بينهما <span class="en">The Two Products &amp; Their Link</span></h2>
+  <div class="mono">┌─────────────────────────────────────────────┐
+│   dentist370  (Clinic Management App / PWA)   │
+│   نظام إدارة العيادة — vanilla JS PWA          │
+│   patients · appointments · finance · cases   │
+└───────────────────┬───────────────────────────┘
+                    │  subscription = access token (JWT)
+                    │  الاشتراك = توكن صلاحية موقّع
+                    ▼
+┌─────────────────────────────────────────────┐
+│   dentistsbook  (Global Platform / backend)   │
+│   منصة عالمية منفصلة تقنياً                     │
+│                                               │
+│   🎓 Education   🎓 تعليم  (videos, 20% fee)   │
+│   💼 Recruitment 💼 توظيف  (CV, cases, areas)  │
+│   💳 Paid content 💳 محتوى مدفوع                │
+└─────────────────────────────────────────────┘</div>
+  <div class="box ok">
+    <p><b>منفصلة تقنياً، موحّدة بصرياً:</b> backend ونشر مستقلان، لكن نفس الهوية البصرية واللغة الثنائية. نقطة الربط الوحيدة بينهما هي مفتاح توقيع التوكن المشترك.</p>
+    <p class="en-line"><b>Technically separate, visually unified:</b> independent backend and deployment, but identical visual identity and bilingual UX. Their only shared point is the token-signing secret.</p>
+  </div>
+
+  <!-- 3 -->
+  <h2>3. الأطراف (المستخدمون) <span class="en">Actors / User Types</span></h2>
+  <table>
+    <tr><th>الطرف Actor</th><th>الوصف Description</th><th>الصلاحية Access</th></tr>
+    <tr><td><b>الطبيب المشترك</b><br><span class="en-line">Subscribed dentist</span></td><td>مشترك في dentist370، يحمل توكن صالح<br><span class="en-line">Holds a valid app token</span></td><td><span class="pill p3">إنشاء ملف تعليمي + توظيفي</span></td></tr>
+    <tr><td><b>صاحب عيادة</b><br><span class="en-line">Clinic owner</span></td><td>يبحث عن أطباء حسب المنطقة<br><span class="en-line">Browses dentists by area</span></td><td><span class="pill p4">تصفّح + تواصل</span></td></tr>
+    <tr><td><b>مشترٍ / متعلّم</b><br><span class="en-line">Buyer / learner</span></td><td>أي شخص في العالم<br><span class="en-line">Anyone, worldwide</span></td><td><span class="pill p4">تصفّح + شراء فيديو</span></td></tr>
+    <tr><td><b>مدير المنصة</b><br><span class="en-line">Platform admin</span></td><td>أنت — توثيق، إشراف<br><span class="en-line">You — verification, moderation</span></td><td><span class="pill p2">صلاحية كاملة</span></td></tr>
+  </table>
+
+  <!-- 4 -->
+  <h2>4. الوظائف الثلاث للمنصة <span class="en">The Platform's Three Functions</span></h2>
+
+  <h3><span class="tag t-edu">تعليم Education</span></h3>
+  <div class="box">
+    <ul>
+      <li>الطبيب ينشئ قناة تعليمية ويرفع فيديوهات (مجانية ومدفوعة).<span class="en-line">Dentist creates a channel, uploads free &amp; paid videos.</span></li>
+      <li>أي مشترٍ في العالم يتصفح ويشتري.<span class="en-line">Any global buyer browses and purchases.</span></li>
+      <li>المنصة تستقطع 20% من كل عملية بيع.<span class="en-line">Platform retains a 20% fee per sale.</span></li>
+      <li>البث المدفوع محمي (روابط موقّعة لمنع السرقة).<span class="en-line">Paid streaming protected via signed URLs.</span></li>
+    </ul>
+  </div>
+
+  <h3><span class="tag t-job">توظيف Recruitment</span></h3>
+  <div class="box">
+    <ul>
+      <li>ملف الطبيب: سيرة ذاتية + معرض أفضل الحالات + حالة التفرّغ (كامل/جزئي) + المناطق المرغوبة + وسيلة تواصل.<span class="en-line">Dentist profile: CV + best-cases gallery + availability (full/part-time) + preferred areas + contact.</span></li>
+      <li>أصحاب العيادات يتصفحون العروض حسب المنطقة والتخصص والتفرّغ.<span class="en-line">Clinic owners browse by area, specialty, availability.</span></li>
+      <li><b>تكامل مباشر:</b> "أفضل الحالات" تأتي من ميزة توثيق الحالات في dentist370.<span class="en-line"><b>Direct integration:</b> best cases sourced from dentist370's case-documentation feature.</span></li>
+    </ul>
+  </div>
+
+  <h3><span class="tag t-pay">المدفوعات Payments</span></h3>
+  <div class="box">
+    <ul>
+      <li>عالمي: Stripe Connect (توزيع تلقائي 80/20 + امتثال قانوني).<span class="en-line">Global: Stripe Connect (automatic 80/20 split + compliance).</span></li>
+      <li>عراقي: ZainCash (ذاتي) و Qi Card (يتطلب اتفاقية تاجر).<span class="en-line">Iraq: ZainCash (self-serve) and Qi Card (merchant agreement required).</span></li>
+    </ul>
+  </div>
+
+  <!-- 5 -->
+  <h2>5. المعمارية التقنية <span class="en">Technical Architecture</span></h2>
+  <div class="box">
+    <p><b>التطبيق dentist370:</b> يبقى على فلسفته — vanilla JS PWA، بدون أطر، نشر على Cloudflare Pages. لا يتغيّر جوهره.</p>
+    <p class="en-line"><b>The app:</b> stays vanilla-JS PWA, no frameworks, deployed on Cloudflare Pages. Its core is untouched.</p>
+    <p style="margin-top:12px"><b>المنصة dentistsbook:</b> تحتاج backend حقيقي (حسابات + فيديو + دفع marketplace متعدد الأطراف). اقتراح: Fastify + Prisma + Postgres (Supabase) — نفس المكدّس الذي يتقنه الفريق من باك-إند المختصر. منفصل تماماً عن التطبيق.</p>
+    <p class="en-line"><b>The platform:</b> needs a real backend (accounts + video + multi-party marketplace payments). Proposed: Fastify + Prisma + Postgres (Supabase) — the same stack the team already knows. Fully separate from the app.</p>
+  </div>
+  <div class="box warn">
+    <p><b>قرار معماري للنقاش:</b> هذا استثناء مبرّر عن فلسفة "vanilla JS فقط" — لأن سوقاً عالمياً بثلاثة أطراف ودفع وبث فيديو لا يمكن بناؤه بـ vanilla JS صرف على الواجهة الأمامية وحدها.</p>
+    <p class="en-line"><b>Architectural decision to debate:</b> a justified exception to the "vanilla-JS only" rule — a three-sided global marketplace with payments and video streaming cannot be built front-end-only.</p>
+  </div>
+
+  <!-- 6 -->
+  <h2>6. نظام الربط (التوكن) <span class="en">The Linking System (Token)</span></h2>
+  <div class="mono">1. Dentist subscribes to dentist370
+   الطبيب يشترك في التطبيق
+        ↓
+2. License server issues a SIGNED JWT
+   خادم الترخيص يصدر توكن JWT موقّعاً
+   { doctorId, subscriptionStatus, expiresAt }
+        ↓
+3. Dentist opens dentistsbook → platform requests token
+   المنصة تطلب التوكن
+        ↓
+4. Platform verifies signature (shared LICENSE_SIGNING_SECRET)
+   المنصة تتحقق من التوقيع بالمفتاح المشترك
+        ↓
+5. Valid  → can create educational + recruitment profile  ✓
+   Expired/none → view-only (browse &amp; buy as guest)       ✗</div>
+  <div class="box">
+    <p>نقطة الربط الوحيدة بين النظامين هي <b>LICENSE_SIGNING_SECRET</b>. المنصة لا تحتاج الوصول إلى قاعدة بيانات التطبيق — فقط التحقق من توقيع التوكن. هذا يحافظ على الفصل التقني والأمني.</p>
+    <p class="en-line">The sole link is the signing secret. The platform never touches the app's database — it only verifies the token signature, preserving technical and security separation.</p>
+  </div>
+
+  <!-- 7 -->
+  <h2>7. مخطط قاعدة البيانات المقترح <span class="en">Proposed Database Schema (Platform)</span></h2>
+  <div class="mono">doctors        المعرّف · doctorId(from token) · name · bio · CV · verified · availability(full/part/none) · contact_mode
+areas          الطبيب · doctorId · region · city · willing_to_relocate
+cases          الطبيب · doctorId · before_img · after_img · title · patient_consent(bool) · is_public
+channels       القناة · doctorId · title · description · cover
+videos         الفيديو · channelId · title · is_paid · price · stream_id · duration
+purchases      الشراء · buyerId · videoId · amount · platform_fee(20%) · provider · status
+buyers         المشتري · email · name · country
+clinic_owners  صاحب العيادة · name · region · contact
+inquiries      التواصل · fromId · toDoctorId · message · status   (نظام رسائل داخلي مقترح)
+transactions   المعاملة · ref · gross · fee · net_to_doctor · provider · created_at</div>
+  <p style="font-size:14px;color:#6b8893">جداول مبدئية للنقاش — تُحسم التفاصيل (الأنواع، العلاقات، الفهارس) في مرحلة التصميم التفصيلي.
+    <span class="en-line">Preliminary tables for discussion; exact types, relations, and indexes finalized in detailed design.</span></p>
+
+  <!-- 8 -->
+  <h2>8. المدفوعات والنموذج المالي <span class="en">Payments &amp; Revenue Model</span></h2>
+  <table>
+    <tr><th>المصدر Source</th><th>السعر Price</th><th>المنصة Platform</th><th>الطبيب Doctor</th></tr>
+    <tr><td>فيديو مدفوع<br><span class="en-line">Paid video</span></td><td>يحدده الطبيب<br><span class="en-line">Doctor-set</span></td><td>20%</td><td>80%</td></tr>
+    <tr><td>محتوى مجاني<br><span class="en-line">Free content</span></td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td>التوظيف (تصفّح)<br><span class="en-line">Recruitment browse</span></td><td>مجاني<br><span class="en-line">Free</span></td><td>—</td><td>—</td></tr>
+  </table>
+  <div class="box warn">
+    <p><b>تنبيه مالي/قانوني:</b> في نموذج "الفلوس تدخل المنصة ثم توزّع"، أنت تحتفظ بأموال الآخرين = وساطة دفع. عالمياً يُحلّ عبر Stripe Connect (يتولى الامتثال). محلياً قد يتطلب استشارة قانونية/محاسبية في العراق.</p>
+    <p class="en-line"><b>Financial/legal note:</b> holding others' funds before payout = payment intermediation. Globally solved via Stripe Connect; locally may require Iraqi legal/accounting advice.</p>
+  </div>
+
+  <!-- 9 -->
+  <h2>9. المخاطر والنقاط القانونية <span class="en">Risks &amp; Legal Considerations</span></h2>
+  <div class="box warn">
+    <ul>
+      <li><b>خصوصية المرضى:</b> عرض حالات (before/after) علناً يتطلب موافقة صريحة موثّقة من المريض. ضِف حقل <code>patient_consent</code> إلزامياً قبل أي نشر علني.<span class="en-line">Patient privacy: public case display requires documented explicit consent. Mandatory consent flag before any public posting.</span></li>
+      <li><b>الخصوصية الدولية:</b> منصة عالمية بصور طبية تدخل تحت GDPR / قوانين حماية البيانات.<span class="en-line">International privacy: a global platform with medical images falls under GDPR and similar laws.</span></li>
+      <li><b>توثيق هوية الطبيب:</b> رفع شهادة + مراجعة يدوية، لمنع المنتحلين وحماية مصداقية المنصة.<span class="en-line">Identity verification: certificate upload + manual review to prevent impersonation.</span></li>
+      <li><b>أمان الأسرار:</b> (درس من حادثة سابقة) — مجلد الأسرار الداخلي يبقى خارج Git نهائياً، والأسرار تُدوّر قبل أي نشر حي.<span class="en-line">Secret hygiene: internal-secret folder stays out of Git; rotate all secrets before any live deploy.</span></li>
+    </ul>
+  </div>
+  <div class="box ok">
+    <p><b>تم تأجيله بحكمة:</b> خدمة الكشف/الاستشارة عن بُعد أُلغيت من نسخة الإطلاق لتفادي المسؤولية الطبية والقانونية المعقّدة، وتُدرس كطبقة مستقبلية.</p>
+    <p class="en-line"><b>Wisely deferred:</b> teledentistry/consultation removed from launch to avoid complex medical-legal liability; studied as a future layer.</p>
+  </div>
+
+  <!-- 10 -->
+  <h2>10. خارطة الطريق (مراحل البناء) <span class="en">Build Roadmap</span></h2>
+  <table>
+    <tr><th>#</th><th>المرحلة Phase</th><th>المحتوى Content</th><th>الأولوية</th></tr>
+    <tr><td>1</td><td>الهيكل + التوظيف<br><span class="en-line">Core + Recruitment</span></td><td>حسابات · ملف الطبيب · حالات · تصفّح حسب المنطقة · توثيق<br><span class="en-line">Accounts · profile · cases · browse-by-area · verification</span></td><td><span class="pill p1">الأساس</span></td></tr>
+    <tr><td>2</td><td>الربط<br><span class="en-line">Linking</span></td><td>جسر التوكن بين dentist370 والمنصة<br><span class="en-line">Token bridge</span></td><td><span class="pill p1">حرجة</span></td></tr>
+    <tr><td>3</td><td>التعليم<br><span class="en-line">Education</span></td><td>قنوات · رفع/بث فيديو · مجاني أولاً<br><span class="en-line">Channels · upload/stream · free first</span></td><td><span class="pill p2">مهمة</span></td></tr>
+    <tr><td>4</td><td>الدفع<br><span class="en-line">Payments</span></td><td>Stripe Connect + ZainCash · استقطاع 20%<br><span class="en-line">Connect + ZainCash · 20% fee</span></td><td><span class="pill p2">مهمة</span></td></tr>
+    <tr><td>5</td><td>التواصل والتقييم<br><span class="en-line">Messaging &amp; ratings</span></td><td>رسائل داخلية · تقييم الأطباء<br><span class="en-line">Internal messaging · doctor ratings</span></td><td><span class="pill p3">تحسين</span></td></tr>
+  </table>
+  <div class="box gold">
+    <p><b>مبدأ البناء:</b> طبقة طبقة. كل مرحلة تعمل وتُختبر قبل التالية. لا يُبنى كل شيء دفعة واحدة. يُقترح البدء بالمرحلة 1 (التوظيف) لأنها الأبسط: بلا بثّ فيديو، بلا دفع، وتستفيد مباشرة من حالات التطبيق الموجودة.</p>
+    <p class="en-line"><b>Build principle:</b> layer by layer; each phase ships and is tested before the next. Start with Phase 1 (recruitment) — simplest: no video streaming, no payments, reuses existing app cases.</p>
+  </div>
+
+  <!-- 11 -->
+  <h2>11. أسئلة مفتوحة للخبراء <span class="en">Open Questions for Experts</span></h2>
+  <div class="q"><b>1.</b> التواصل بين صاحب العيادة والطبيب: رقم مباشر علناً، أم نظام رسائل داخلي بالمنصة؟ <span class="en-line">Direct phone vs. internal messaging?</span></div>
+  <div class="q"><b>2.</b> كيف يُدار اشتراك dentist370 حالياً — يدوياً، أم عبر خادم اشتراكات قائم يصدر التوكن؟ <span class="en-line">How are app subscriptions managed today — manual or a subscription server?</span></div>
+  <div class="q"><b>3.</b> هل backend المنصة مستقل تماماً، أم يشارك بنية باك-إند المختصر مع فصل منطقي فقط؟ <span class="en-line">Fully separate platform backend, or shared infra with logical separation?</span></div>
+  <div class="q"><b>4.</b> النموذج المالي الدولي: تأكيد اعتماد Stripe Connect لحل الوساطة القانونية؟ <span class="en-line">Confirm Stripe Connect for the intermediation/compliance problem?</span></div>
+  <div class="q"><b>5.</b> آلية موافقة المريض على نشر حالته: داخل التطبيق dentist370 (عند التوثيق) أم على المنصة (عند النشر)؟ <span class="en-line">Where does patient consent live — in the app or on the platform?</span></div>
+
+  <!-- 12 -->
+  <h2>12. حالة التطبيق الحالية (المرفقة) <span class="en">Current App State (Attached)</span></h2>
+  <div class="box">
+    <p>النسخة المرفقة في هذه الحزمة هي <b>v2.10.3</b> (الأحدث برمجياً — تتضمن إصلاح حاوية العرض، وملف الـ Worker للأشعة داخل <code>_worker-separate/</code>).</p>
+    <p class="en-line">Attached build is <b>v2.10.3</b> — the latest by code (includes the render-container fix and the X-ray Worker under <code>_worker-separate/</code>).</p>
+  </div>
+  <table>
+    <tr><th>الملف File</th><th>الأسطر Lines</th><th>الوصف Description</th></tr>
+    <tr><td>app.js</td><td>11,514</td><td>منطق التطبيق الكامل <span class="en-line">Full app logic</span></td></tr>
+    <tr><td>app.css</td><td>4,631</td><td>التنسيقات <span class="en-line">Styles</span></td></tr>
+    <tr><td>index.html</td><td>1,443</td><td>الواجهة الرئيسية <span class="en-line">Main UI</span></td></tr>
+    <tr><td>clinical-nlp.js</td><td>965</td><td>معالجة النص السريري <span class="en-line">Clinical NLP</span></td></tr>
+    <tr><td>portal.js / portal.html / portal.css</td><td>553 / 264 / 1,222</td><td>بوابة المريض <span class="en-line">Patient portal</span></td></tr>
+    <tr><td>qr.js</td><td>262</td><td>رموز QR <span class="en-line">QR codes</span></td></tr>
+    <tr><td>sw.js</td><td>121</td><td>Service Worker (cache v2.10.3)</td></tr>
+    <tr><td>_worker-separate/ai-xray-worker.js</td><td>~95</td><td>وكيل Gemini للأشعة (المفتاح على السيرفر) <span class="en-line">Gemini X-ray proxy (key server-side)</span></td></tr>
+  </table>
+
+  <footer>
+    دار الإبداع للحلول البرمجية &nbsp;·&nbsp; Dar Al-Ibdaa for Software Solutions<br>
+    وثيقة مسودّة للمراجعة — Draft for Expert Review · v1.0
+  </footer>
+
+</div>
+</body>
+</html>

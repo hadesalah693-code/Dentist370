@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0d5c7a">
+<title>المختصر دنتال — Mukhtasar Dental</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<!-- Fonts load from the system — no external request (full offline + privacy) -->
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-theme="light" data-lang="ar">
+
+<!-- ═══════════════════════════════════════ LOGIN SCREEN -->
+<div id="login-screen" class="login-screen login-screen-split">
+
+  <!-- EMAIL/PASSWORD GATE (first screen) -->
+  <div id="email-gate" class="login-split">
+    <div class="login-panel-form">
+      <div class="login-brand login-brand-start">
+        <div class="login-logo">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#d4a847"/><stop offset="1" stop-color="#b08438"/></linearGradient></defs>
+            <path d="M32 8c-9 0-15 5-15 14 0 6 2 13 4 20 1 4 3 14 7 14 3 0 4-8 4-12s2-4 4 0 1 12 4 12c4 0 6-10 7-14 2-7 4-14 4-20 0-9-6-14-15-14z" fill="url(#g1)"/>
+          </svg>
+        </div>
+      </div>
+      <h1 class="login-heading">
+        <span class="lang-ar">تسجيل الدخول</span>
+        <span class="lang-en">Login</span>
+      </h1>
+      <p class="login-welcome">
+        <span class="lang-ar">مرحباً بك في <b id="login-clinic-name-ar">المختصر دنتال</b>. الرجاء تسجيل الدخول لإدارة العيادة.</span>
+        <span class="lang-en">Welcome to <b id="login-clinic-name-en">Mukhtasar Dental</b>. Please sign in to manage your clinic.</span>
+      </p>
+
+      <button type="button" class="btn-google" onclick="App.googleSignIn()">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.81.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.95v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.95A9 9 0 0 0 0 9c0 1.45.35 2.83.95 4.05l3.02-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .95 4.95l3.02 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg>
+        <span class="lang-ar">الدخول بحساب Google</span>
+        <span class="lang-en">Sign in with Google</span>
+      </button>
+      <div class="login-divider"><span class="lang-ar">أو</span><span class="lang-en">or</span></div>
+
+      <div class="field">
+        <label><span class="lang-ar">البريد الإلكتروني</span><span class="lang-en">Email</span></label>
+        <input type="email" id="login-email" autocomplete="username"
+               onkeydown="if(event.key==='Enter') App.tryEmailLogin()">
+      </div>
+      <div class="field">
+        <label><span class="lang-ar">كلمة المرور</span><span class="lang-en">Password</span></label>
+        <input type="password" id="login-password" autocomplete="current-password"
+               onkeydown="if(event.key==='Enter') App.tryEmailLogin()">
+      </div>
+      <button class="btn btn-primary btn-block btn-bilingual" onclick="App.tryEmailLogin()">
+        <span class="btn-ar">دخول</span><span class="btn-en">Login</span>
+      </button>
+      <div id="login-error" class="login-error"></div>
+
+      <!-- Server settings — only needed before a backend URL has ever been configured -->
+      <div id="server-settings" class="server-settings hidden">
+        <div class="field">
+          <label><span class="lang-ar">رابط الخادم</span><span class="lang-en">Server URL</span></label>
+          <input type="text" id="login-server-url" placeholder="https://xxx.example.com">
+        </div>
+        <button class="btn btn-ghost btn-sm btn-bilingual" onclick="App.saveServerUrl()">
+          <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+        </button>
+      </div>
+      <button type="button" class="link-btn server-settings-toggle" onclick="App.toggleServerSettings()">
+        <span class="lang-ar">إعدادات الخادم</span>
+        <span class="lang-en">Server settings</span>
+      </button>
+
+      <div class="login-footer">
+        <button class="link-btn" onclick="App.toggleLang()">
+          <span class="lang-ar">English</span>
+          <span class="lang-en">العربية</span>
+        </button>
+        <span class="muted">v1.9.0</span>
+      </div>
+    </div>
+    <div class="login-panel-image" aria-hidden="true"></div>
+  </div>
+
+  <!-- ROLE PICKER (after successful email/Google login) -->
+  <div class="login-bg-mesh"></div>
+  <div id="role-picker" class="role-picker hidden login-card glass">
+    <div class="role-picker-label">
+      <span class="lang-ar">اختر الدور</span>
+      <span class="lang-en">Select Role</span>
+    </div>
+    <div class="role-grid">
+      <button class="role-btn" data-role="owner" onclick="App.selectRole('owner')">
+        <div class="role-icon">👤</div>
+        <div class="role-ar">المدير</div>
+        <div class="role-en">Manager</div>
+      </button>
+      <button class="role-btn" data-role="doctor" onclick="App.selectRole('doctor')">
+        <div class="role-icon">🩺</div>
+        <div class="role-ar">طبيب</div>
+        <div class="role-en">Doctor</div>
+      </button>
+      <button class="role-btn" data-role="secretary" onclick="App.selectRole('secretary')">
+        <div class="role-icon">🗓️</div>
+        <div class="role-ar">سكرتير</div>
+        <div class="role-en">Secretary</div>
+      </button>
+    </div>
+    <button class="btn btn-ghost btn-block btn-bilingual mt-3" onclick="App.backToGate()">
+      <span class="btn-ar">رجوع</span><span class="btn-en">Back</span>
+    </button>
+  </div>
+
+  <!-- LOGIN FORM (after role chosen) -->
+  <div id="login-form" class="login-form hidden login-card glass">
+    <div class="field" id="login-name-field">
+      <label>
+        <span class="lang-ar">الاسم</span>
+        <span class="lang-en">Name</span>
+      </label>
+      <input type="text" id="login-name" autocomplete="off">
+    </div>
+    <div class="field" id="login-pin-field">
+      <label>
+        <span class="lang-ar">الرمز السري الخاص</span>
+        <span class="lang-en">Personal PIN</span>
+      </label>
+      <input type="password" id="login-pin-2" inputmode="numeric" autocomplete="off">
+    </div>
+    <div class="row gap">
+      <button class="btn btn-primary btn-block btn-bilingual" onclick="App.tryLogin()">
+        <span class="btn-ar">دخول</span><span class="btn-en">Login</span>
+      </button>
+      <button class="btn btn-ghost btn-bilingual" onclick="App.backToRoles()">
+        <span class="btn-ar">رجوع</span><span class="btn-en">Back</span>
+      </button>
+    </div>
+    <div id="login-form-error" class="login-error"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ APP SHELL -->
+<div id="app" class="app hidden">
+
+  <!-- SIDEBAR -->
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <div class="sidebar-logo">M</div>
+      <div>
+        <div class="sidebar-brand">
+          <span class="lang-ar">المختصر</span>
+          <span class="lang-en">Mukhtasar</span>
+        </div>
+        <div class="sidebar-sub" id="clinic-name-display">Mukhtasar Dental</div>
+      </div>
+    </div>
+    <nav id="sidebar-nav" class="sidebar-nav"></nav>
+    <div class="sidebar-foot">
+      <div class="user-chip">
+        <span class="user-avatar" id="user-avatar">?</span>
+        <div>
+          <div class="user-name" id="user-name">—</div>
+          <div class="user-role" id="user-role">—</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- TOPBAR -->
+    <header class="topbar glass">
+      <button id="menu-toggle" class="icon-btn menu-toggle" onclick="App.toggleMenu()" title="القائمة · Menu" aria-label="القائمة · Menu">☰</button>
+      <button class="icon-btn back-btn" onclick="App.back()" title="رجوع · Back">⟶</button>
+      <div class="topbar-title" id="topbar-title">—</div>
+      <div class="topbar-search">
+        <input type="text" id="topbar-search-input" placeholder="🔍" aria-label="بحث · Search" onchange="App.topbarSearch(this.value)">
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn undo-btn" onclick="App.doUndo()" title="تراجع · Undo">
+          ↶
+        </button>
+        <button class="icon-btn" onclick="App.toggleLang()" title="Lang">
+          <span id="lang-indicator">AR</span>
+        </button>
+        <button class="icon-btn" onclick="App.toggleTheme()" title="Theme">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button class="icon-btn" onclick="App.openSettings()" title="الإعدادات · Settings" aria-label="الإعدادات · Settings">⚙</button>
+        <button class="icon-btn signout-btn" onclick="App.logout()" title="تسجيل الخروج · Sign out">⎋</button>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="page" id="pg-dashboard" data-page="dashboard">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">لوحة التحكم</span>
+          <span class="lang-en">Dashboard</span>
+        </h1>
+        <div class="page-sub" id="dash-date"></div>
+      </div>
+      <div class="dash-notice">
+        <div class="dash-notice-icon">👁️</div>
+        <div class="dash-notice-body">
+          <div class="dash-notice-title">
+            <span class="lang-ar">شاشة اطلاع فقط</span>
+            <span class="lang-en">View-only screen</span>
+          </div>
+          <div class="dash-notice-sub">
+            <span class="lang-ar">لبدء جلسة جديدة استخدم الزر الذهبي ⚡ ابدأ بالأسفل ↘</span>
+            <span class="lang-en">To start a session use the golden ⚡ Start button at the bottom ↘</span>
+          </div>
+        </div>
+      </div>
+      <div class="stats-grid" id="dash-stats"></div>
+      <div id="dash-ads"></div>
+      <div class="dash-grid">
+        <div class="card">
+          <div class="card-head">
+            <h3>
+              <span class="lang-ar">مواعيد اليوم</span>
+              <span class="lang-en">Today's Appointments</span>
+            </h3>
+          </div>
+          <div id="dash-today-appts"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <h3>
+              <span class="lang-ar">آخر المرضى</span>
+              <span class="lang-en">Recent Patients</span>
+            </h3>
+          </div>
+          <div id="dash-recent-pts"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>
+            <span class="lang-ar">الإيرادات (آخر 7 أيام)</span>
+            <span class="lang-en">Revenue (Last 7 Days)</span>
+          </h3>
+        </div>
+        <canvas id="revenue-chart"></canvas>
+      </div>
+    </section>
+
+    <!-- PATIENTS -->
+    <section class="page" id="pg-patients" data-page="patients">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">المرضى</span>
+          <span class="lang-en">Patients</span>
+        </h1>
+        <button class="btn btn-primary btn-bilingual" onclick="App.openAddPatient()">
+          <span class="btn-ar">+ مريض جديد</span><span class="btn-en">+ New Patient</span>
+        </button>
+      </div>
+      <div class="filter-bar">
+        <input type="text" id="pt-search" placeholder="🔍" oninput="App.setPtFilter(this.value)">
+        <span class="muted">
+          <span class="lang-ar">العدد:</span>
+          <span class="lang-en">Count:</span>
+          <b id="pt-count">0</b>
+        </span>
+      </div>
+      <div id="patients-list"></div>
+    </section>
+
+    <!-- PROFILE -->
+    <section class="page" id="pg-profile" data-page="profile">
+      <div class="page-head">
+        <button class="icon-btn" onclick="App.go('patients')" title="رجوع · Back">
+          <span class="lang-ar">→</span><span class="lang-en">←</span>
+        </button>
+        <div>
+          <div class="page-head-title mt-2" id="prof-name"></div>
+          <div class="muted" id="prof-sub"></div>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="info" onclick="App.profTab('info')">
+          <span class="lang-ar">المعلومات</span>
+          <span class="lang-en">Info</span>
+        </button>
+        <button class="tab-btn" data-tab="plans" onclick="App.profTab('plans')">
+          <span class="lang-ar">الخطط</span>
+          <span class="lang-en">Plans</span>
+        </button>
+        <button class="tab-btn" data-tab="appts" onclick="App.profTab('appts')">
+          <span class="lang-ar">المواعيد</span>
+          <span class="lang-en">Appts</span>
+        </button>
+        <button class="tab-btn" data-tab="rx" onclick="App.profTab('rx')">
+          <span class="lang-ar">الوصفات</span>
+          <span class="lang-en">Rx</span>
+        </button>
+        <button class="tab-btn" data-tab="pays" onclick="App.profTab('pays')">
+          <span class="lang-ar">الدفعات</span>
+          <span class="lang-en">Payments</span>
+        </button>
+        <button class="tab-btn" data-tab="chart" onclick="App.profTab('chart')">
+          <span class="lang-ar">المخطط</span>
+          <span class="lang-en">Chart</span>
+        </button>
+        <button class="tab-btn" data-tab="portal" onclick="App.profTab('portal')">
+          <span class="lang-ar">البوابة</span>
+          <span class="lang-en">Portal</span>
+        </button>
+        <button class="tab-btn" data-tab="audit" onclick="App.profTab('audit')">
+          <span class="lang-ar">📋 السجل</span>
+          <span class="lang-en">📋 Audit</span>
+        </button>
+      </div>
+      <div id="prof-tab-body"></div>
+    </section>
+
+    <!-- APPOINTMENTS -->
+    <section class="page" id="pg-appointments" data-page="appointments">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">المواعيد</span>
+          <span class="lang-en">Appointments</span>
+        </h1>
+        <button class="btn btn-primary btn-bilingual" onclick="App.openAddAppt()">
+          <span class="btn-ar">+ موعد</span><span class="btn-en">+ New</span>
+        </button>
+      </div>
+      <div class="filter-bar">
+        <button class="btn btn-sm btn-ghost btn-bilingual" id="appt-upcoming-btn" onclick="App.toggleUpcoming()">
+          <span class="btn-ar">📅 القادمة</span><span class="btn-en">📅 Upcoming</span>
+        </button>
+        <input type="date" id="appt-date" onchange="App.setApptDate(this.value)">
+        <div class="chips">
+          <button class="chip active" data-status="all" onclick="App.setApptStatus('all')">
+            <span class="lang-ar">الكل</span><span class="lang-en">All</span>
+          </button>
+          <button class="chip" data-status="scheduled" onclick="App.setApptStatus('scheduled')">
+            <span class="lang-ar">مجدول</span><span class="lang-en">Scheduled</span>
+          </button>
+          <button class="chip" data-status="confirmed" onclick="App.setApptStatus('confirmed')">
+            <span class="lang-ar">مؤكد</span><span class="lang-en">Confirmed</span>
+          </button>
+          <button class="chip" data-status="completed" onclick="App.setApptStatus('completed')">
+            <span class="lang-ar">منجز</span><span class="lang-en">Done</span>
+          </button>
+          <button class="chip" data-status="cancelled" onclick="App.setApptStatus('cancelled')">
+            <span class="lang-ar">ملغي</span><span class="lang-en">Cancelled</span>
+          </button>
+        </div>
+      </div>
+      <div id="appts-list"></div>
+    </section>
+
+    <!-- STAFF -->
+    <section class="page" id="pg-staff" data-page="staff">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">الكادر</span>
+          <span class="lang-en">Staff</span>
+        </h1>
+        <button class="btn btn-primary btn-bilingual" onclick="App.openAddStaff()">
+          <span class="btn-ar">+ موظف</span><span class="btn-en">+ Staff</span>
+        </button>
+      </div>
+      <div id="staff-list"></div>
+    </section>
+
+    <!-- FINANCE -->
+    <section class="page" id="pg-finance" data-page="finance">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">المالية</span>
+          <span class="lang-en">Finance</span>
+        </h1>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="payments" onclick="App.finTab('payments')">
+          <span class="lang-ar">الدفعات</span><span class="lang-en">Payments</span>
+        </button>
+        <button class="tab-btn" data-tab="expenses" onclick="App.finTab('expenses')">
+          <span class="lang-ar">المصروفات</span><span class="lang-en">Expenses</span>
+        </button>
+        <button class="tab-btn" data-tab="debtors" onclick="App.finTab('debtors')">
+          <span class="lang-ar">المديونيات</span><span class="lang-en">Debtors</span>
+        </button>
+        <button class="tab-btn" data-tab="commissions" onclick="App.finTab('commissions')">
+          <span class="lang-ar">العمولات</span><span class="lang-en">Commissions</span>
+        </button>
+        <button class="tab-btn" data-tab="settlement" onclick="App.finTab('settlement')">
+          <span class="lang-ar">تصفية الكادر</span><span class="lang-en">Settlement</span>
+        </button>
+      </div>
+      <div id="fin-body"></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="page" id="pg-reports" data-page="reports">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">التقارير</span>
+          <span class="lang-en">Reports</span>
+        </h1>
+      </div>
+      <div class="chips">
+        <button class="chip" data-period="today" onclick="App.setReportPeriod('today')">
+          <span class="lang-ar">اليوم</span><span class="lang-en">Today</span>
+        </button>
+        <button class="chip" data-period="week" onclick="App.setReportPeriod('week')">
+          <span class="lang-ar">أسبوع</span><span class="lang-en">Week</span>
+        </button>
+        <button class="chip active" data-period="month" onclick="App.setReportPeriod('month')">
+          <span class="lang-ar">شهر</span><span class="lang-en">Month</span>
+        </button>
+        <button class="chip" data-period="year" onclick="App.setReportPeriod('year')">
+          <span class="lang-ar">سنة</span><span class="lang-en">Year</span>
+        </button>
+      </div>
+      <div class="stats-grid" id="rep-stats"></div>
+      <div id="rep-growth"></div>
+      <div class="card">
+        <div class="card-head">
+          <h3>
+            <span class="lang-ar">الإيرادات مقابل المصروفات</span>
+            <span class="lang-en">Revenue vs Expenses</span>
+          </h3>
+        </div>
+        <canvas id="rep-chart"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3>
+            <span class="lang-ar">أكثر المرضى دفعاً</span>
+            <span class="lang-en">Top Paying Patients</span>
+          </h3>
+        </div>
+        <div id="rep-top-pts"></div>
+      </div>
+    </section>
+
+    <!-- INSIGHTS (KPI dashboard) -->
+    <section class="page" id="pg-insights" data-page="insights">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">مؤشرات الأداء</span>
+          <span class="lang-en">Insights</span>
+        </h1>
+      </div>
+      <div id="insights-body"></div>
+    </section>
+
+    <!-- RECALL & REMINDERS -->
+    <section class="page" id="pg-recall" data-page="recall">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">المتابعة والتذكير</span>
+          <span class="lang-en">Recall &amp; Reminders</span>
+        </h1>
+      </div>
+      <div id="recall-body"></div>
+    </section>
+
+    <!-- PRESCRIPTIONS -->
+    <section class="page" id="pg-prescriptions" data-page="prescriptions">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">الوصفات</span>
+          <span class="lang-en">Prescriptions</span>
+        </h1>
+        <button class="btn btn-primary btn-bilingual" onclick="App.openNewRx(null)">
+          <span class="btn-ar">+ وصفة</span><span class="btn-en">+ New</span>
+        </button>
+      </div>
+      <div id="rx-list"></div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="page" id="pg-tasks" data-page="tasks">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">المهام</span>
+          <span class="lang-en">Tasks</span>
+        </h1>
+        <button class="btn btn-primary btn-bilingual" id="task-new-btn" onclick="App.openNewTask()">
+          <span class="btn-ar">+ مهمة</span><span class="btn-en">+ Task</span>
+        </button>
+      </div>
+      <div id="tasks-body"></div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="page" id="pg-plans" data-page="plans">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">الخطط العلاجية</span>
+          <span class="lang-en">Treatment Plans</span>
+        </h1>
+      </div>
+      <div class="chips">
+        <button class="chip active" data-filter="all" onclick="App.setPlanFilter('all')">
+          <span class="lang-ar">الكل</span><span class="lang-en">All</span>
+        </button>
+        <button class="chip" data-filter="active" onclick="App.setPlanFilter('active')">
+          <span class="lang-ar">نشط</span><span class="lang-en">Active</span>
+        </button>
+        <button class="chip" data-filter="completed" onclick="App.setPlanFilter('completed')">
+          <span class="lang-ar">منجز</span><span class="lang-en">Done</span>
+        </button>
+        <button class="chip" data-filter="cancelled" onclick="App.setPlanFilter('cancelled')">
+          <span class="lang-ar">ملغي</span><span class="lang-en">Cancelled</span>
+        </button>
+      </div>
+      <div id="plans-list"></div>
+    </section>
+
+    <!-- CASES — توثيق الحالات -->
+    <section class="page" id="pg-cases" data-page="cases">
+      <div class="page-head">
+        <div class="page-head-title">
+          <h1 class="page-title">
+            <span class="lang-ar">توثيق الحالات</span>
+            <span class="lang-en">Case Documentation</span>
+          </h1>
+          <div class="page-sub">
+            <span class="lang-ar">صور قبل / بعد · تصاميم قابلة للنشر</span>
+            <span class="lang-en">Before / After photos · Shareable designs</span>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-bilingual" onclick="App.openAddCase()">
+          <span class="btn-ar">+ حالة جديدة</span><span class="btn-en">+ New Case</span>
+        </button>
+      </div>
+      <div class="chips">
+        <button class="chip active" data-cat="all" onclick="App.setCaseFilter('all')">
+          <span class="lang-ar">الكل</span><span class="lang-en">All</span>
+        </button>
+        <button class="chip" data-cat="implant" onclick="App.setCaseFilter('implant')">
+          <span class="lang-ar">🦷 زراعة</span><span class="lang-en">🦷 Implant</span>
+        </button>
+        <button class="chip" data-cat="ortho" onclick="App.setCaseFilter('ortho')">
+          <span class="lang-ar">🪥 تقويم</span><span class="lang-en">🪥 Ortho</span>
+        </button>
+        <button class="chip" data-cat="smile" onclick="App.setCaseFilter('smile')">
+          <span class="lang-ar">😁 ابتسامة</span><span class="lang-en">😁 Smile</span>
+        </button>
+        <button class="chip" data-cat="general" onclick="App.setCaseFilter('general')">
+          <span class="lang-ar">📋 عام</span><span class="lang-en">📋 General</span>
+        </button>
+      </div>
+      <div id="cases-list" class="cases-grid"></div>
+    </section>
+
+    <!-- CASE EDITOR PAGE — opens when adding/editing a case -->
+    <section class="page" id="pg-case-editor" data-page="case-editor">
+      <div class="page-head">
+        <div class="page-head-title">
+          <h1 class="page-title" id="case-editor-title">
+            <span class="lang-ar">حالة جديدة</span>
+            <span class="lang-en">New Case</span>
+          </h1>
+        </div>
+        <button class="btn btn-ghost btn-bilingual" onclick="App.go('cases')">
+          <span class="btn-ar">رجوع</span><span class="btn-en">Back</span>
+        </button>
+      </div>
+      <div id="case-editor-body"></div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section class="page" id="pg-inventory" data-page="inventory">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">المخزون</span>
+          <span class="lang-en">Inventory</span>
+        </h1>
+        <button class="btn btn-primary btn-bilingual" onclick="App.openAddItem()">
+          <span class="btn-ar">+ مادة</span><span class="btn-en">+ Item</span>
+        </button>
+      </div>
+      <div id="inv-list"></div>
+    </section>
+
+    <!-- VENDORS -->
+    <section class="page" id="pg-vendors" data-page="vendors">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">جهات نتعامل معها</span>
+          <span class="lang-en">Contacts</span>
+        </h1>
+        <button class="btn btn-primary btn-bilingual" onclick="App.openAddVendor()">
+          <span class="btn-ar">+ جهة</span><span class="btn-en">+ Contact</span>
+        </button>
+      </div>
+      <div id="vendors-list"></div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="page" id="pg-services" data-page="services">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">الخدمات والأسعار</span>
+          <span class="lang-en">Services & Pricing</span>
+        </h1>
+        <button class="btn btn-primary btn-bilingual" onclick="App.openAddService()">
+          <span class="btn-ar">+ خدمة</span><span class="btn-en">+ Service</span>
+        </button>
+      </div>
+      <div id="services-list"></div>
+    </section>
+
+    <!-- BACKUP -->
+    <section class="page" id="pg-backup" data-page="backup">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">النسخ الاحتياطي</span>
+          <span class="lang-en">Backup</span>
+        </h1>
+      </div>
+      <div class="stats-grid" id="bk-stats"></div>
+      <div class="card">
+        <div class="card-head">
+          <h3>
+            <span class="lang-ar">العمليات</span>
+            <span class="lang-en">Operations</span>
+          </h3>
+        </div>
+        <div class="row gap">
+          <button class="btn btn-primary btn-bilingual" onclick="App.downloadBackup()">
+            <span class="btn-ar">⬇ تحميل نسخة احتياطية</span>
+            <span class="btn-en">⬇ Download Backup</span>
+          </button>
+          <label class="btn btn-bilingual">
+            <span class="btn-ar">⬆ استعادة من ملف</span>
+            <span class="btn-en">⬆ Restore from File</span>
+            <input type="file" accept="application/json" style="display:none" onchange="App.restoreBackup(this.files[0])">
+          </label>
+          <button class="btn btn-danger btn-bilingual" onclick="App.confirmReset()">
+            <span class="btn-ar">🗑 تصفير قاعدة البيانات</span>
+            <span class="btn-en">🗑 Reset Database</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page" id="pg-settings" data-page="settings">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">الإعدادات</span>
+          <span class="lang-en">Settings</span>
+        </h1>
+      </div>
+      <div id="settings-body"></div>
+    </section>
+
+    <!-- PATIENT PAGES -->
+    <section class="page" id="pg-myfile" data-page="myfile">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">ملفي</span>
+          <span class="lang-en">My File</span>
+        </h1>
+      </div>
+      <div id="myfile-body"></div>
+    </section>
+
+    <section class="page" id="pg-myappts" data-page="myappts">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">مواعيدي</span>
+          <span class="lang-en">My Appointments</span>
+        </h1>
+        <button class="btn btn-primary btn-bilingual" onclick="App.openPatientBookAppt()">
+          <span class="btn-ar">+ حجز موعد</span><span class="btn-en">+ Book</span>
+        </button>
+      </div>
+      <div id="myappts-body"></div>
+    </section>
+
+    <section class="page" id="pg-myrx" data-page="myrx">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">وصفاتي</span>
+          <span class="lang-en">My Prescriptions</span>
+        </h1>
+      </div>
+      <div id="myrx-body"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="page" id="pg-about" data-page="about">
+      <div class="page-head">
+        <h1 class="page-title">
+          <span class="lang-ar">حول التطبيق</span>
+          <span class="lang-en">About</span>
+        </h1>
+      </div>
+      <div id="about-body"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ═══════════════════════════════════════ MODALS -->
+
+<!-- PATIENT MODAL -->
+<div class="overlay" id="mo-patient">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="mo-patient-title">مريض جديد</h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-patient')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mp-id">
+      <div class="form-grid">
+        <div class="field">
+          <label>
+            <span class="lang-ar">الاسم الكامل</span>
+            <span class="lang-en">Full Name</span>
+          </label>
+          <input type="text" id="mp-name">
+        </div>
+        <div class="field">
+          <label>
+            <span class="lang-ar">رقم الهاتف</span>
+            <span class="lang-en">Phone</span>
+          </label>
+          <input type="tel" id="mp-phone" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label>
+            <span class="lang-ar">العمر</span>
+            <span class="lang-en">Age</span>
+          </label>
+          <input type="number" id="mp-age" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label>
+            <span class="lang-ar">الجنس</span>
+            <span class="lang-en">Gender</span>
+          </label>
+          <select id="mp-gender">
+            <option value="male">ذكر / Male</option>
+            <option value="female">أنثى / Female</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label>
+            <span class="lang-ar">العنوان</span>
+            <span class="lang-en">Address</span>
+          </label>
+          <input type="text" id="mp-address">
+        </div>
+        <div class="field span-2">
+          <label>
+            <span class="lang-ar">الحساسية</span>
+            <span class="lang-en">Allergies</span>
+          </label>
+          <input type="text" id="mp-allergies">
+        </div>
+        <div class="field span-2">
+          <label>
+            <span class="lang-ar">التاريخ الطبي</span>
+            <span class="lang-en">Medical History</span>
+          </label>
+          <textarea id="mp-medical" rows="2"></textarea>
+        </div>
+        <div class="field span-2">
+          <label>
+            <span class="lang-ar">ملاحظات</span>
+            <span class="lang-en">Notes</span>
+          </label>
+          <textarea id="mp-notes" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-patient')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.savePatient()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- APPOINTMENT MODAL -->
+<div class="overlay" id="mo-appt">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="mo-appt-title">موعد جديد</h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-appt')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ma-id">
+      <div class="form-grid">
+        <div class="field span-2">
+          <label><span class="lang-ar">المريض</span><span class="lang-en">Patient</span></label>
+          <select id="ma-pt"></select>
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">التاريخ</span><span class="lang-en">Date</span></label>
+          <input type="date" id="ma-date">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الوقت</span><span class="lang-en">Time</span></label>
+          <input type="time" id="ma-time">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">السبب</span><span class="lang-en">Purpose</span></label>
+          <input type="text" id="ma-purpose">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الحالة</span><span class="lang-en">Status</span></label>
+          <select id="ma-status">
+            <option value="scheduled">مجدول / Scheduled</option>
+            <option value="confirmed">مؤكد / Confirmed</option>
+            <option value="completed">منجز / Done</option>
+            <option value="cancelled">ملغي / Cancelled</option>
+            <option value="no-show">لم يحضر / No-Show</option>
+          </select>
+        </div>
+        <div class="field span-2">
+          <label><span class="lang-ar">ملاحظات</span><span class="lang-en">Notes</span></label>
+          <textarea id="ma-note" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-appt')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.saveAppt()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PLAN MODAL -->
+<div class="overlay" id="mo-plan">
+  <div class="modal">
+    <div class="modal-head">
+      <h3><span class="lang-ar">خطة علاج</span><span class="lang-en">Treatment Plan</span></h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-plan')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mn-id">
+      <input type="hidden" id="mn-pt">
+      <div class="muted mb-2"><span class="lang-ar">المريض:</span><span class="lang-en">Patient:</span> <b id="mn-pt-name"></b></div>
+      <div class="form-grid">
+        <div class="field span-2">
+          <label><span class="lang-ar">نوع العلاج</span><span class="lang-en">Treatment Type</span></label>
+          <select id="mn-type" onchange="App.planTypeChange()"></select>
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">السن</span><span class="lang-en">Tooth (FDI)</span></label>
+          <input type="text" id="mn-tooth" placeholder="e.g. 16">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الطبيب</span><span class="lang-en">Doctor</span></label>
+          <select id="mn-doctor"></select>
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">التكلفة</span><span class="lang-en">Total Cost (IQD)</span></label>
+          <input type="number" id="mn-cost" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">عدد الجلسات</span><span class="lang-en">Sessions</span></label>
+          <input type="number" id="mn-sessions" inputmode="numeric" min="1">
+        </div>
+        <div class="field span-2">
+          <label><span class="lang-ar">ملاحظات</span><span class="lang-en">Notes</span></label>
+          <textarea id="mn-notes" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-plan')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.savePlan()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SESSION MODAL -->
+<div class="overlay" id="mo-session">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3><span class="lang-ar">جلسة علاجية</span><span class="lang-en">Treatment Session</span></h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-session')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="ms-plan-id">
+      <div id="ms-info" class="mb-3"></div>
+      <div class="field">
+        <label><span class="lang-ar">ملاحظات الجلسة</span><span class="lang-en">Session Notes</span></label>
+        <textarea id="ms-note" rows="3"></textarea>
+      </div>
+      <div class="field">
+        <label><span class="lang-ar">دفعة (اختياري)</span><span class="lang-en">Payment (optional)</span></label>
+        <input type="number" id="ms-cost" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label><span class="lang-ar">📷 صور الجلسة / أشعة (اختياري)</span><span class="lang-en">📷 Session Photos / X-rays (optional)</span></label>
+        <div class="ms-photo-actions">
+          <label class="btn btn-sm btn-ghost btn-bilingual">
+            <span class="btn-ar">📷 صورة</span><span class="btn-en">📷 Photo</span>
+            <input type="file" accept="image/*" capture="environment" multiple hidden onchange="App.addSessionPhoto('photo', this.files); this.value='';">
+          </label>
+          <label class="btn btn-sm btn-ghost btn-bilingual">
+            <span class="btn-ar">🩻 أشعة</span><span class="btn-en">🩻 X-ray</span>
+            <input type="file" accept="image/*" multiple hidden onchange="App.addSessionPhoto('xray', this.files); this.value='';">
+          </label>
+        </div>
+        <div id="ms-photos" class="ms-photos"></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-session')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-success btn-bilingual" onclick="App.completeSession()">
+        <span class="btn-ar">✓ إكمال الجلسة</span><span class="btn-en">✓ Complete Session</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="overlay" id="mo-payment">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3><span class="lang-ar">دفعة جديدة</span><span class="lang-en">New Payment</span></h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-payment')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mpy-id">
+      <div class="form-grid">
+        <div class="field span-2">
+          <label><span class="lang-ar">المريض</span><span class="lang-en">Patient</span></label>
+          <select id="mpy-pt"></select>
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">المبلغ</span><span class="lang-en">Amount (IQD)</span></label>
+          <input type="number" id="mpy-amount" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الطريقة</span><span class="lang-en">Method</span></label>
+          <select id="mpy-method">
+            <option value="cash">نقد / Cash</option>
+            <option value="card">بطاقة / Card</option>
+            <option value="transfer">تحويل / Transfer</option>
+            <option value="zaincash">زين كاش / ZainCash</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">التاريخ</span><span class="lang-en">Date</span></label>
+          <input type="date" id="mpy-date">
+        </div>
+        <div class="field span-2">
+          <label><span class="lang-ar">ملاحظات</span><span class="lang-en">Notes</span></label>
+          <input type="text" id="mpy-notes">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-payment')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.savePayment()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- EXPENSE MODAL -->
+<div class="overlay" id="mo-expense">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3><span class="lang-ar">مصروف جديد</span><span class="lang-en">New Expense</span></h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-expense')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="me-id">
+      <div class="form-grid">
+        <div class="field">
+          <label><span class="lang-ar">الفئة</span><span class="lang-en">Category</span></label>
+          <input type="text" id="me-category" placeholder="إيجار / مواد / رواتب">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">المبلغ</span><span class="lang-en">Amount (IQD)</span></label>
+          <input type="number" id="me-amount" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">التاريخ</span><span class="lang-en">Date</span></label>
+          <input type="date" id="me-date">
+        </div>
+        <div class="field span-2">
+          <label><span class="lang-ar">ملاحظات</span><span class="lang-en">Notes</span></label>
+          <input type="text" id="me-notes">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-expense')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.saveExpense()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- STAFF MODAL -->
+<div class="overlay" id="mo-staff">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3><span class="lang-ar">عضو الكادر</span><span class="lang-en">Staff Member</span></h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-staff')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mstf-id">
+      <div class="form-grid">
+        <div class="field span-2">
+          <label><span class="lang-ar">الاسم</span><span class="lang-en">Name</span></label>
+          <input type="text" id="mstf-name">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الدور</span><span class="lang-en">Role</span></label>
+          <select id="mstf-role">
+            <option value="doctor">طبيب / Doctor</option>
+            <option value="reception">استقبال / Reception</option>
+            <option value="assistant">مساعد / Assistant</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الهاتف</span><span class="lang-en">Phone</span></label>
+          <input type="tel" id="mstf-phone">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الرمز السري</span><span class="lang-en">PIN</span></label>
+          <input type="password" id="mstf-pin" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">نسبة العمولة %</span><span class="lang-en">Commission %</span></label>
+          <input type="number" id="mstf-commission" inputmode="numeric" min="0" max="100">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-staff')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.saveStaff()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- RX MODAL -->
+<div class="overlay" id="mo-rx">
+  <div class="modal">
+    <div class="modal-head">
+      <h3><span class="lang-ar">وصفة طبية</span><span class="lang-en">Prescription</span></h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-rx')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mrx-id">
+      <div class="form-grid">
+        <div class="field span-2">
+          <label><span class="lang-ar">المريض</span><span class="lang-en">Patient</span></label>
+          <select id="mrx-pt"></select>
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">التاريخ</span><span class="lang-en">Date</span></label>
+          <input type="date" id="mrx-date">
+        </div>
+      </div>
+      <div class="mt-3 mb-2 muted">
+        <span class="lang-ar">اقتراحات سريعة:</span>
+        <span class="lang-en">Quick suggestions:</span>
+      </div>
+      <div id="mrx-suggest" class="chips"></div>
+      <div class="mt-3 mb-2"><b>
+        <span class="lang-ar">الأدوية</span>
+        <span class="lang-en">Medications</span>
+      </b></div>
+      <div id="mrx-meds"></div>
+      <button class="btn btn-sm btn-bilingual mt-2" onclick="App.addRxMed()">
+        <span class="btn-ar">+ دواء</span><span class="btn-en">+ Medication</span>
+      </button>
+      <div class="field mt-3">
+        <label><span class="lang-ar">ملاحظات</span><span class="lang-en">Notes</span></label>
+        <textarea id="mrx-notes" rows="2"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-rx')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.saveRx()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- VENDOR MODAL -->
+<div class="overlay" id="mo-vendor">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3><span class="lang-ar">مورد</span><span class="lang-en">Vendor</span></h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-vendor')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mv-id">
+      <div class="form-grid">
+        <div class="field span-2">
+          <label><span class="lang-ar">اسم الجهة</span><span class="lang-en">Contact Name</span></label>
+          <input type="text" id="mv-name">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">التصنيف</span><span class="lang-en">Category</span></label>
+          <select id="mv-category">
+            <option value="lab">🔬 مختبر أسنان / Lab</option>
+            <option value="office">🏢 مكتب أسنان / Office</option>
+            <option value="supplies">📦 مستلزمات ومواد / Supplies</option>
+            <option value="xray">🩻 أشعة / X-ray</option>
+            <option value="other">🔗 أخرى / Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الهاتف</span><span class="lang-en">Phone</span></label>
+          <input type="tel" id="mv-phone">
+        </div>
+        <div class="field span-2">
+          <label><span class="lang-ar">العنوان / المنطقة</span><span class="lang-en">Address / Area</span></label>
+          <input type="text" id="mv-address">
+        </div>
+        <div class="field span-2">
+          <label><span class="lang-ar">ملاحظات</span><span class="lang-en">Notes</span></label>
+          <textarea id="mv-notes" rows="2"></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-vendor')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.saveVendor()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ITEM MODAL -->
+<div class="overlay" id="mo-item">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3><span class="lang-ar">مادة مخزون</span><span class="lang-en">Inventory Item</span></h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-item')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="mi-id">
+      <div class="form-grid">
+        <div class="field span-2">
+          <label><span class="lang-ar">اسم المادة</span><span class="lang-en">Item Name</span></label>
+          <input type="text" id="mi-name">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الكمية</span><span class="lang-en">Quantity</span></label>
+          <input type="number" id="mi-qty" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الوحدة</span><span class="lang-en">Unit</span></label>
+          <input type="text" id="mi-unit" placeholder="علبة / قطعة">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الحد الأدنى</span><span class="lang-en">Min Qty</span></label>
+          <input type="number" id="mi-min" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">التكلفة</span><span class="lang-en">Cost</span></label>
+          <input type="number" id="mi-cost" inputmode="numeric">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-item')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.saveItem()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICE MODAL -->
+<div class="overlay" id="mo-service">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3><span class="lang-ar">خدمة</span><span class="lang-en">Service</span></h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-service')">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="msv-id">
+      <div class="form-grid">
+        <div class="field">
+          <label><span class="lang-ar">الاسم (عربي)</span><span class="lang-en">Name (AR)</span></label>
+          <input type="text" id="msv-name">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">الاسم (إنكليزي)</span><span class="lang-en">Name (EN)</span></label>
+          <input type="text" id="msv-name-en">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">التكلفة الافتراضية</span><span class="lang-en">Default Cost</span></label>
+          <input type="number" id="msv-cost" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label><span class="lang-ar">عدد الجلسات</span><span class="lang-en">Sessions</span></label>
+          <input type="number" id="msv-sessions" inputmode="numeric" min="1">
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-service')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.saveService()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="overlay" id="mo-confirm">
+  <div class="modal modal-sm">
+    <div class="modal-head">
+      <h3><span class="lang-ar">تأكيد</span><span class="lang-en">Confirm</span></h3>
+    </div>
+    <div class="modal-body">
+      <p id="confirm-msg"></p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-confirm')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-danger btn-bilingual" id="confirm-ok">
+        <span class="btn-ar">تأكيد</span><span class="btn-en">Confirm</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PHOTO EDITOR MODAL -->
+<div class="overlay" id="mo-photo-editor">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <h3>
+        <span class="lang-ar">تحرير الصورة</span>
+        <span class="lang-en">Edit Photo</span>
+      </h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-photo-editor')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="pe-canvas-wrap" id="pe-canvas-wrap">
+        <canvas id="pe-canvas"></canvas>
+        <div class="pe-crop-box hidden" id="pe-crop-box">
+          <span class="pe-crop-h tl"></span><span class="pe-crop-h tr"></span>
+          <span class="pe-crop-h bl"></span><span class="pe-crop-h br"></span>
+        </div>
+      </div>
+      <div class="pe-tools">
+        <div class="pe-toolrow">
+          <button class="pe-tool" onclick="PhotoEditor.rotate(-90)">↺ <span class="lang-ar">يسار</span><span class="lang-en">Left</span></button>
+          <button class="pe-tool" onclick="PhotoEditor.rotate(90)">↻ <span class="lang-ar">يمين</span><span class="lang-en">Right</span></button>
+          <button class="pe-tool" onclick="PhotoEditor.startCrop()">✂️ <span class="lang-ar">قص</span><span class="lang-en">Crop</span></button>
+          <button class="pe-tool" onclick="PhotoEditor.reset()">🔄 <span class="lang-ar">إعادة</span><span class="lang-en">Reset</span></button>
+        </div>
+        <div class="pe-crop-bar hidden" id="pe-crop-bar">
+          <button class="pe-tool pe-ratio active" data-ratio="free" onclick="PhotoEditor.setCropRatio('free')">⬚ <span class="lang-ar">حر</span><span class="lang-en">Free</span></button>
+          <button class="pe-tool pe-ratio" data-ratio="1:1" onclick="PhotoEditor.setCropRatio('1:1')">◻ <span class="lang-ar">مربع</span><span class="lang-en">Square</span></button>
+          <button class="pe-tool pe-ratio" data-ratio="h" onclick="PhotoEditor.setCropRatio('h')">▭ <span class="lang-ar">أفقي</span><span class="lang-en">Horizontal</span></button>
+          <button class="pe-tool pe-ratio" data-ratio="v" onclick="PhotoEditor.setCropRatio('v')">▯ <span class="lang-ar">رأسي</span><span class="lang-en">Vertical</span></button>
+          <button class="pe-tool" style="background:#16a34a;color:#fff;border-color:#16a34a" onclick="PhotoEditor.applyCrop()">✓ <span class="lang-ar">تطبيق</span><span class="lang-en">Apply</span></button>
+          <button class="pe-tool" onclick="PhotoEditor.cancelCrop()">✕ <span class="lang-ar">إلغاء</span><span class="lang-en">Cancel</span></button>
+        </div>
+        <div class="pe-slider-row">
+          <label><span class="lang-ar">سطوع</span><span class="lang-en">Brightness</span></label>
+          <input type="range" min="50" max="200" value="100" id="pe-brightness" oninput="PhotoEditor.applyFilters()">
+        </div>
+        <div class="pe-slider-row">
+          <label><span class="lang-ar">تباين</span><span class="lang-en">Contrast</span></label>
+          <input type="range" min="50" max="200" value="100" id="pe-contrast" oninput="PhotoEditor.applyFilters()">
+        </div>
+        <div class="pe-slider-row">
+          <label><span class="lang-ar">تشبع</span><span class="lang-en">Saturation</span></label>
+          <input type="range" min="0" max="200" value="100" id="pe-saturate" oninput="PhotoEditor.applyFilters()">
+        </div>
+        <div class="pe-filter-row">
+          <button class="pe-filter active" data-filter="none" onclick="PhotoEditor.setPreset('none')">
+            <span class="lang-ar">أصلي</span><span class="lang-en">Original</span></button>
+          <button class="pe-filter" data-filter="bw" onclick="PhotoEditor.setPreset('bw')">
+            <span class="lang-ar">أبيض/أسود</span><span class="lang-en">B&amp;W</span></button>
+          <button class="pe-filter" data-filter="warm" onclick="PhotoEditor.setPreset('warm')">
+            <span class="lang-ar">دافئ</span><span class="lang-en">Warm</span></button>
+          <button class="pe-filter" data-filter="cool" onclick="PhotoEditor.setPreset('cool')">
+            <span class="lang-ar">بارد</span><span class="lang-en">Cool</span></button>
+          <button class="pe-filter" data-filter="vintage" onclick="PhotoEditor.setPreset('vintage')">
+            <span class="lang-ar">قديم</span><span class="lang-en">Vintage</span></button>
+          <button class="pe-filter" data-filter="sharp" onclick="PhotoEditor.setPreset('sharp')">
+            <span class="lang-ar">حاد</span><span class="lang-en">Sharp</span></button>
+        </div>
+        <div class="pe-text-row">
+          <input type="text" id="pe-text" placeholder="اكتب نص…" oninput="PhotoEditor.setText(this.value)">
+          <input type="color" id="pe-text-color" value="#ffffff" onchange="PhotoEditor.setTextColor(this.value)">
+          <input type="range" min="14" max="80" value="32" id="pe-text-size" oninput="PhotoEditor.setTextSize(this.value)">
+        </div>
+        <div class="pe-text-row">
+          <label class="row gap" style="flex:1">
+            <input type="checkbox" id="pe-watermark" onchange="PhotoEditor.toggleWatermark(this.checked)">
+            <span class="lang-ar">علامة مائية للعيادة</span>
+            <span class="lang-en">Clinic watermark</span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-photo-editor')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="PhotoEditor.save()">
+        <span class="btn-ar">حفظ</span><span class="btn-en">Save</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- DESIGN GENERATOR MODAL -->
+<div class="overlay" id="mo-design">
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <h3>
+        <span class="lang-ar">✨ توليد تصميم قابل للنشر</span>
+        <span class="lang-en">✨ Generate Shareable Design</span>
+      </h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-design')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="design-templates">
+        <button class="design-tpl active" data-tpl="classic" onclick="DesignGen.setTemplate('classic')">
+          <div class="design-tpl-preview design-classic-prev"></div>
+          <div class="design-tpl-name"><span class="lang-ar">كلاسيكي</span><span class="lang-en">Classic</span></div>
+        </button>
+        <button class="design-tpl" data-tpl="split" onclick="DesignGen.setTemplate('split')">
+          <div class="design-tpl-preview design-split-prev"></div>
+          <div class="design-tpl-name"><span class="lang-ar">تقسيم</span><span class="lang-en">Split</span></div>
+        </button>
+        <button class="design-tpl" data-tpl="polaroid" onclick="DesignGen.setTemplate('polaroid')">
+          <div class="design-tpl-preview design-pol-prev"></div>
+          <div class="design-tpl-name"><span class="lang-ar">بولارويد</span><span class="lang-en">Polaroid</span></div>
+        </button>
+        <button class="design-tpl" data-tpl="luxury" onclick="DesignGen.setTemplate('luxury')">
+          <div class="design-tpl-preview design-lux-prev"></div>
+          <div class="design-tpl-name"><span class="lang-ar">فاخر</span><span class="lang-en">Luxury</span></div>
+        </button>
+      </div>
+      <div class="design-preview-wrap">
+        <canvas id="design-canvas"></canvas>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-design')">
+        <span class="btn-ar">إغلاق</span><span class="btn-en">Close</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="DesignGen.download()">
+        <span class="btn-ar">⬇️ تنزيل</span><span class="btn-en">⬇️ Download</span>
+      </button>
+      <button class="btn btn-success btn-bilingual" onclick="DesignGen.shareWa()">
+        <span class="btn-ar">📱 واتساب</span><span class="btn-en">📱 WhatsApp</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- FINISH APPOINTMENT MODAL -->
+<div class="overlay" id="mo-finish-appt">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>
+        <span class="lang-ar">إنهاء الجلسة</span>
+        <span class="lang-en">Finish Session</span>
+      </h3>
+      <button class="icon-btn" onclick="App.closeModal('mo-finish-appt')">✕</button>
+    </div>
+    <div class="modal-body" id="finish-appt-body"></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost btn-bilingual" onclick="App.closeModal('mo-finish-appt')">
+        <span class="btn-ar">إلغاء</span><span class="btn-en">Cancel</span>
+      </button>
+      <button class="btn btn-primary btn-bilingual" onclick="App.confirmFinishAppt()">
+        <span class="btn-ar">✓ إنهاء</span><span class="btn-en">✓ Finish</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ FAB: ابدأ -->
+<button id="fab-start" class="fab-start hidden" onclick="QF.open()" title="ابدأ — Start">
+  <span class="fab-icon">⚡</span>
+  <span class="fab-label">
+    <span class="lang-ar">ابدأ</span>
+    <span class="lang-en">Start</span>
+  </span>
+</button>
+
+<!-- ═══════════════════════════════════════ QUICK FLOW MODAL -->
+<div class="overlay" id="mo-quickflow">
+  <div class="modal modal-lg qf-modal">
+    <div class="modal-head qf-head">
+      <h3>
+        <span class="qf-icon">⚡</span>
+        <span class="lang-ar">الإنجاز السريع</span>
+        <span class="lang-en">Quick Flow</span>
+        <span class="qf-step-indicator" id="qf-step-num">1 / 3</span>
+      </h3>
+      <button class="icon-btn" onclick="QF.close()">✕</button>
+    </div>
+    <div class="modal-body qf-body" id="qf-body">
+      <!-- Filled by QF.render() -->
+    </div>
+    <div class="modal-foot qf-foot" id="qf-foot">
+      <!-- Filled by QF.render() -->
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<!-- PRINT AREA -->
+<div id="print-area" class="print-area"></div>
+
+<script src="qr.js"></script>
+<script src="clinical-nlp.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
